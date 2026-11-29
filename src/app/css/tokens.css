@@ -1,4 +1,11 @@
 :root {
+  /* ==== Colors ==== */
+  --color-card-bg: oklch(97% 0.005 95.1);
+  --color-surface-highlight-secondary: oklch(72% 0.082 117.7);
+  --color-surface-highlight-primary: oklch(67.5% 0.082 118);
+  --color-text-primary: oklch(0% 0 0);
+
+  /* ==== Typography ==== */
   --step-p2: clamp(0.7813rem, 0.7736rem + 0.0341vw, 0.8rem);
   --step-p1: clamp(0.9375rem, 0.9119rem + 0.1136vw, 1rem);
   --step-p: clamp(1.125rem, 1.0739rem + 0.2273vw, 1.25rem);
