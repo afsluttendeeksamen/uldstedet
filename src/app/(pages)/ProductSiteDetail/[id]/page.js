@@ -7,7 +7,7 @@ const productSiteDetail = async ({ params }) => {
 
   const response = await fetch(`https://aevgsntdoygowqbnpyil.supabase.co/rest/v1/yarn?id=eq.${id}&select=*`, {
     headers: {
-      apikey: process.env.API_KEY,
+      apikey: process.env.NEXT_PUBLIC_API_KEY,
     },
     cache: "no-store",
   });

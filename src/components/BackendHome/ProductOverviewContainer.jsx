@@ -1,20 +1,19 @@
 import BackendProductCard from "./BackendProductCard";
 
 const ProductOverviewContainer = () => {
-    return ( 
-        <section>
-        <Fetchproduct/>
-
-        </section>
-     );
-}
+  return (
+    <section>
+      <Fetchproduct />
+    </section>
+  );
+};
 
 const Fetchproduct = async () => {
   "use server";
   try {
     const response = await fetch("https://aevgsntdoygowqbnpyil.supabase.co/rest/v1/yarn", {
       headers: {
-        apikey: process.env.API_KEY,
+        apikey: process.env.NEXT_PUBLIC_API_KEY,
       },
     });
     const products = await response.json();
