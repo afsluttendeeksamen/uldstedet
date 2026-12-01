@@ -11,7 +11,7 @@ const ProductSiteCategoriesContainer = () => {
 const FetchCategories = async () => {
   "use server";
   try {
-    const response = await fetch("https://aevgsntdoygowqbnpyil.supabase.co/rest/v1/categories", {
+    const response = await fetch("https://aevgsntdoygowqbnpyil.supabase.co/rest/v1/yarnCategories", {
       headers: {
         apikey: process.env.API_KEY,
       },
