@@ -8,7 +8,11 @@ export default function ProductSite() {
   return (
     <div>
       <Header />
-      <SubHero />
+      <SubHero
+        img="/assets/garn_subhero.jpg"
+        title="Garn"
+        description="Gå på opdagelse i vores udvalg af garn i forskellige kvaliteter, farver og materialer – perfekt til dit næste kreative projekt."
+      />
       <ProductSiteCategoriesContainer />
       <ProductSection />
       <Footer />
