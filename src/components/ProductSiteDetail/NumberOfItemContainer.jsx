@@ -3,9 +3,9 @@ import { AiOutlinePlus } from "react-icons/ai";
 import { AiOutlineMinus } from "react-icons/ai";
 import { useState } from "react";
 
-const NumberOfItemContainer = () => {
+const NumberOfItemContainer = ({ product_price }) => {
   const [numberOfItems, setNumberOfItems] = useState(1);
-  const price = 100;
+  const price = product_price;
 
   return (
     <div>
