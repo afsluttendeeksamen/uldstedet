@@ -2,8 +2,8 @@ import Link from "next/link";
 
 const Menu = () => {
     return ( 
-       <nav>
-        <ul>
+       <nav className="container">
+        <ul className="flex justify-between items-center p-2">
             <li>
                 <Link href="/ProductSite">Garn</Link>
             </li>
