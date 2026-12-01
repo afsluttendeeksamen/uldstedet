@@ -1,15 +1,11 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inria_Serif } from "next/font/google";
 import "./css/globals.css";
 import "./css/tokens.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inriaSerif = Inria_Serif({
+  variable: "--font-inria-serif",
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  weight: ["300", "400", "700"],
 });
 
 export const metadata = {
@@ -22,11 +18,10 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html
-      lang="da"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="da" className={`${inriaSerif.variable} h-full antialiased`}>
+      <body className="min-h-full flex flex-col font-[family-name:var(--font-inria-serif)]">
+        {children}
+      </body>
     </html>
   );
 }
