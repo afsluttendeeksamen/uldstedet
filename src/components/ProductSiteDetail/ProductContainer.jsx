@@ -6,7 +6,7 @@ import ByeContainer from "./BuyContainer";
 const ProductContainer = ({ product }) => {
   return (
     <div>
-      <ProductImage />
+      <ProductImage detail_product_image={product.image_url} />
       <div>
         <h1>{product.name}</h1>
         <h4>{product.material}</h4>
