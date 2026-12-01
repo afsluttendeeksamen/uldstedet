@@ -10,6 +10,7 @@ export default function ProductSite() {
       <SubHero />
       <ProductSiteCategoriesContainer />
       <ProductSection />
+      <Footer />
     </div>
   );
 }
