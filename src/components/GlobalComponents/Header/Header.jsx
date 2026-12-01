@@ -8,10 +8,10 @@ const Header = () => {
   return (
     <div>
       <Banner />
-      <Menu />
       <Logo />
-      <Search />
+       <Search />
       <Basket />
+      <Menu />
     </div>
   );
 };
