@@ -1,4 +1,9 @@
+@import url("https://fonts.googleapis.com/css2?family=Inria+Serif:wght@300;400;700&display=swap");
 @import "tailwindcss";
+
+body {
+  font-family: "Inria Serif", serif;
+}
 
 .container {
   width: 100%;
