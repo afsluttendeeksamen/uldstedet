@@ -3,19 +3,19 @@ import ProductColorsContainer from "./ProductColorsContainer";
 import ProductInformationContainer from "./ProductInformationContainer";
 import ByeContainer from "./BuyContainer";
 
-const ProductContainer = () => {
+const ProductContainer = ({ product }) => {
   return (
     <div>
-      <ProductImage />
+      <ProductImage detail_product_image={product.image_url} />
       <div>
-        <h1>Produkt navn</h1>
-        <h4>100% Cashmere</h4>
-        <ProductInformationContainer />
+        <h1>{product.name}</h1>
+        <h4>{product.material}</h4>
+        <ProductInformationContainer gauge={product.gauge} recommended_needles={product.recommended_needles} length={product.length} washing_instructions={product.washing_instructions} />
         <ProductColorsContainer />
-        <ByeContainer />
+        <ByeContainer product_name={product.name} product_price={product.price} />
         <h4>Beskrivelse</h4>
         <div className="line"></div>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+        <p>{product.description}</p>
       </div>
     </div>
   );
