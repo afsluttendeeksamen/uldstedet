@@ -4,6 +4,7 @@ import Hero from "@/components/Home/Hero";
 import NewsContainer from "@/components/Home/NewsContainer";
 import InspirationContainer from "@/components/Home/InspirationContainer";
 import VisitUsContainer from "@/components/Home/VisitUsContainer";
+import Footer from "@/components/GlobalComponents/Footer/Footer";
 
 export default function Home() {
   return (
@@ -14,6 +15,7 @@ export default function Home() {
       <CategoriesContainer />
       <InspirationContainer />
       <VisitUsContainer />
+      <Footer />
     </div>
   );
 }
