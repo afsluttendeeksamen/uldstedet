@@ -10,7 +10,7 @@ const Header = () => {
   <div>
       <Banner />
 
-      <div className="maxwidth mt-4 mb-4">
+      <div className="maxwidth mt-6">
 
         {/* Logo */}
         <div className="flex justify-center md:hidden">
@@ -40,7 +40,7 @@ const Header = () => {
           </div>
         </div>
       </div>
-      <div className="maxwidth hidden md:block">
+      <div className="maxwidth hidden mt-4 mb-6 md:block">
         <Menu />
       </div>
     </div>

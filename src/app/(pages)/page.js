@@ -10,12 +10,14 @@ export default function Home() {
   return (
     <div>
       <Header />
-      <Hero />
-      <NewsContainer />
-      <CategoriesContainer />
-      <InspirationContainer />
-      <VisitUsContainer />
-      <Footer />
+      <div className="flex flex-col gap-[var(--spacing-4xl)]">
+        <Hero />
+        <NewsContainer />
+        <CategoriesContainer />
+        <InspirationContainer />
+        <VisitUsContainer />
+        <Footer />
+      </div>
     </div>
   );
 }

@@ -5,6 +5,16 @@
   --color-surface-highlight-primary: oklch(67.5% 0.082 118);
   --color-text-primary: oklch(0% 0 0);
 
+  /* ==== Spacing ==== */
+  --spacing-xs: 8px;
+  --spacing-sm: 16px;
+  --spacing-md: 24px;
+  --spacing-lg: 32px;
+  --spacing-xl: 48px;
+  --spacing-2xl: 64px;
+  --spacing-3xl: 96px;
+  --spacing-4xl: 128px;
+
   /* ==== Typography ==== */
   --step-p2: clamp(0.7rem, 0.65rem + 0.15vw, 0.8rem);
   --step-p1: clamp(0.8rem, 0.75rem + 0.2vw, 0.9rem);

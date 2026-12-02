@@ -13,7 +13,7 @@ const FetchCategories = async () => {
   try {
     const response = await fetch("https://aevgsntdoygowqbnpyil.supabase.co/rest/v1/yarnCategories", {
       headers: {
-        apikey: process.env.API_KEY,
+        apikey: process.env.NEXT_PUBLIC_API_KEY,
       },
     });
     const categories = await response.json();
