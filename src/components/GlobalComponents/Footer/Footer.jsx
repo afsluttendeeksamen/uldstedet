@@ -6,38 +6,75 @@ import Link from "next/link";
 
 const Footer = () => {
   return (
-    <footer>
-      <section>
-        <h3>Kundeservice</h3>
-        <p>
-          Fortrolighed <br />
-          Fragt og levering <br />
-          Betingelser og vilkår <br /> Returneringsformular <br />
-          Strikkefeer
-        </p>
-        <p>
-          Uldstedet
-          <br />
-          CVR: 12533934
-          <br />
-          webshop@uldstedet.dk <br />
-          +45 45 88 10 88 <br />
-          Vendersgade 3, 1363 <br />
-          Køvenhavn K
-        </p>
-        <Link href="/LogIn">
-          <p>Medarbejderportal</p>
-        </Link>
-        <h3>Åbningstider</h3>
-        <p>
-          Man - Fre: 10 - 18 <br />
-          Lør: 10 - 16
-        </p>
-        <FaFacebook />
-        <FaSquareInstagram />
-        <Newsletter />
-        <Image src="/assets/Logo.png" width={50} height={50} alt="Logo" />
+    <footer className="p-[2rem] bg-[var(--color-card-bg)] relative">
+      <section className="grid grid-cols-1 min-[900px]:grid-cols-3">
+        <div className="min-[900]:order-2">
+          <Newsletter />
+        </div>
+        <div>
+          <div>
+            <h3>Kundeservice</h3>
+            <ul>
+              <li>
+                <Link href="/" className="hover:underline">
+                  Fortrolighed
+                </Link>
+              </li>
+              <li>
+                <Link href="/" className="hover:underline">
+                  Fragt og levering
+                </Link>
+              </li>
+              <li>
+                <Link href="/" className="hover:underline">
+                  Betingelser og vilkår
+                </Link>
+              </li>
+              <li>
+                <Link href="/" className="hover:underline">
+                  Returneringsformular
+                </Link>
+              </li>
+              <li>
+                <Link href="/" className="hover:underline">
+                  Strikkefeer
+                </Link>
+              </li>
+              <li>
+                <Link href="/LogIn" className="hover:underline">
+                  Medarbejderportal
+                </Link>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <ul>
+              <li> Uldstedet</li>
+              <li> CVR: 12533934</li>
+              <li>webshop@uldstedet.dk</li>
+              <li>+45 45 88 10 88</li>
+              <li>Vendersgade 3, 1363</li>
+              <li>Køvenhavn K</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <h3>Åbningstider</h3>
+          <p>
+            Man - Fre: 10 - 18 <br />
+            Lør: 10 - 16
+          </p>
+          <div className="flex gap-3">
+            <Link href="https://www.facebook.com/uldstedet?locale=da_DK">
+              <FaFacebook className="h-10 w-10" />
+            </Link>
+            <Link href="https://www.instagram.com/uldstedet/">
+              <FaSquareInstagram className="h-10 w-10" />
+            </Link>
+          </div>
+        </div>
       </section>
+      <Image className="absolute bottom-8 right-8" src="/assets/favicon.png" width={50} height={50} alt="Logo" />
     </footer>
   );
 };
