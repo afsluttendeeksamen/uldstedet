@@ -5,7 +5,7 @@ const Logo = () => {
   return (
     <div className="flex justify-center items-center">
       <Link href="/">
-        <Image src="/assets/Logo.png" width={353} height={72} alt="Logo" />
+        <Image src="/assets/Logo.svg" width={353} height={72} alt="Logo" />
       </Link>
     </div>
   );
