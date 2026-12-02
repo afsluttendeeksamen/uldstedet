@@ -8,22 +8,22 @@ const NumberOfItemContainer = ({ product_price }) => {
   const price = product_price;
 
   return (
-    <div>
-      <div>
-        <button onClick={() => setNumberOfItems(Math.max(1, Number(numberOfItems - 1)))}>
+    <section className="flex gap-4">
+      <div className="flex gap-2">
+        <button className="bg-white shadow py-2 p-1 cursor-pointer" onClick={() => setNumberOfItems(Math.max(1, Number(numberOfItems - 1)))}>
           <AiOutlineMinus />
         </button>
 
-        <input type="number" value={numberOfItems} min={1} onChange={(e) => setNumberOfItems(e.target.value === "" ? "" : Number(e.target.value))} />
+        <input className="bg-white w-6 text-center shadow  [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none" type="number" value={numberOfItems} min={1} onChange={(e) => setNumberOfItems(e.target.value === "" ? "" : Number(e.target.value))} />
 
-        <button onClick={() => setNumberOfItems(Math.min(5, Number(numberOfItems + 1)))}>
+        <button className="bg-white shadow py-2 px-1 cursor-pointer" onClick={() => setNumberOfItems(Math.min(5, Number(numberOfItems + 1)))}>
           <AiOutlinePlus />
         </button>
       </div>
       <div>
         <p>{price * numberOfItems} DKK</p>
       </div>
-    </div>
+    </section>
   );
 };
 

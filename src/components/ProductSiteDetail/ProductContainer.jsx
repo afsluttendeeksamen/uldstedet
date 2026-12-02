@@ -5,8 +5,10 @@ import ByeContainer from "./BuyContainer";
 
 const ProductContainer = ({ product }) => {
   return (
-    <div>
-      <ProductImage detail_product_image={product.image_url} />
+    <section className="page-padding grid grid-cols-1 lg:grid-cols-2 gap-20 max-w-800">
+      <div className="">
+        <ProductImage detail_product_image={product.image_url} />
+      </div>
       <div>
         <h1>{product.name}</h1>
         <h4>{product.material}</h4>
@@ -14,10 +16,10 @@ const ProductContainer = ({ product }) => {
         <ProductColorsContainer />
         <ByeContainer product_name={product.name} product_price={product.price} />
         <h4>Beskrivelse</h4>
-        <div className="line"></div>
+        <div className="bg-black/30 w-full h-[1px]"></div>
         <p>{product.description}</p>
       </div>
-    </div>
+    </section>
   );
 };
 

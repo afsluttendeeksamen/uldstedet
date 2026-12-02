@@ -1,5 +1,7 @@
 import ProductContainer from "@/components/ProductSiteDetail/ProductContainer";
 import LatestContainer from "@/components/ProductSiteDetail/LatestContainer";
+import Header from "@/components/GlobalComponents/Header/Header";
+import Footer from "@/components/GlobalComponents/Footer/Footer";
 
 const productSiteDetail = async ({ params }) => {
   const { id } = await params;
@@ -17,10 +19,12 @@ const productSiteDetail = async ({ params }) => {
   console.log(product);
 
   return (
-    <section>
+    <>
+      <Header />
       <ProductContainer product={product} />
       <LatestContainer />
-    </section>
+      <Footer />
+    </>
   );
 };
 
