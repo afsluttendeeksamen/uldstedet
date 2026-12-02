@@ -1,12 +1,12 @@
 import ProductSiteCategoriesCard from "./ProductSiteCategoriesCard";
 
 const ProductSiteCategoriesContainer = () => {
-    return ( 
-        <section>
-            <FetchCategories />
-        </section>
-     );
-}
+  return (
+    <section className="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <FetchCategories />
+    </section>
+  );
+};
 
 const FetchCategories = async () => {
   "use server";
@@ -17,6 +17,9 @@ const FetchCategories = async () => {
       },
     });
     const categories = await response.json();
+
+    console.log("hej");
+    console.log("Status:", response.status);
 
     return categories.map((category) => {
       return (
@@ -29,5 +32,5 @@ const FetchCategories = async () => {
     return <p>Der skete en fejl.....</p>;
   }
 };
- 
+
 export default ProductSiteCategoriesContainer;
