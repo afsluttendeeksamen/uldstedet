@@ -5,7 +5,7 @@ import ByeContainer from "./BuyContainer";
 
 const ProductContainer = ({ product }) => {
   return (
-    <section className="page-padding grid grid-cols-1 lg:grid-cols-2 gap-20 max-w-800">
+    <section className="p-[2rem] grid grid-cols-1 lg:grid-cols-2 gap-20 max-w-[1500px] mx-auto">
       <div className="">
         <ProductImage detail_product_image={product.image_url} />
       </div>
