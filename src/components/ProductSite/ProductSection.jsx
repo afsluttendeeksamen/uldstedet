@@ -4,7 +4,9 @@ const ProductSection = ({ title }) => {
   return (
     <section>
       <h2>{title}</h2>
-      <Fetchproduct />
+      <div className="flex flex-wrap gap-4 justify-center">
+        <Fetchproduct />
+      </div>
     </section>
   );
 };

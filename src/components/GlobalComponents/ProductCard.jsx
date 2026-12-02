@@ -3,25 +3,13 @@ import Link from "next/link";
 
 const ProductCard = ({ id, title, price, product_image }) => {
   return (
-    <Link href={`/ProductSiteDetail/${id}`}>
-      <section className="bg-[var(--color-card-bg)] rounded-xl p-5 flex flex-col items-center justify-center text-center max-w-[260px] min-h-[300px] mx-auto">
+    <Link href={`/ProductSiteDetail/${id}`} className="">
+      <section className="bg-[var(--color-card-bg)] rounded-xl p-5 flex flex-col items-center justify-center text-center w-full">
+        <Image src={product_image} width={220} height={220} alt={title} className="w-[200px] h-[200px] object-cover" />
 
-        <Image
-          src={product_image}
-          width={220}
-          height={220}
-          alt={title}
-          className="w-full max-w-[240px] h-[220px] object-contain"
-        />
+        <h5>{title}</h5>
 
-        <h5>
-          {title}
-        </h5>
-
-        <p>
-          Pris {price} DKK
-        </p>
-
+        <p>Pris {price} DKK</p>
       </section>
     </Link>
   );
