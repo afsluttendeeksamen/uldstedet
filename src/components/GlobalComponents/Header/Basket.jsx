@@ -3,7 +3,7 @@ import { HiOutlineShoppingBag } from "react-icons/hi2";
 const Basket = () => {
   return (
     <div>
-      <HiOutlineShoppingBag />
+      <HiOutlineShoppingBag size={24} />
     </div>
   );
 };
