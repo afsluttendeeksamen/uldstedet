@@ -2,7 +2,7 @@ import Image from "next/image";
 import { HiArrowLongRight } from "react-icons/hi2";
 import Link from "next/link";
 
-const Hero = () => {
+const InspirationContainer = () => {
   return (
     <div>
       <Image src="/assets/Strikkeprojekt.jpg" width={1000} height={1000} alt="" />
@@ -18,4 +18,4 @@ const Hero = () => {
   );
 };
 
-export default Hero;
+export default InspirationContainer;

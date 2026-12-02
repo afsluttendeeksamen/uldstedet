@@ -18,14 +18,14 @@ const NewsCard = ({ products }) => {
 
       <div className="relative">
   <Swiper
-    modules={[Navigation, Pagination]}
-    spaceBetween={20}
-    slidesPerView={4}
-    navigation
-    pagination={{ clickable: true }}
-    loop={true}
-    className="maxwidth"
-  >
+  modules={[Navigation, Pagination]}
+  spaceBetween={20}
+  slidesPerView={4}
+  navigation
+  pagination={{ clickable: true }}
+  loop={true}
+  className="maxwidth"
+>
     {products.map((product) => (
       <SwiperSlide key={product.id}>
         <ProductCard
