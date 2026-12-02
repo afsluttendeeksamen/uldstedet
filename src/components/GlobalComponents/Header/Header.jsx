@@ -10,7 +10,7 @@ const Header = () => {
   <div>
       <Banner />
 
-      <div className="container px-8 py-4">
+      <div className="maxwidth mt-4 mb-4">
 
         {/* Logo */}
         <div className="flex justify-center md:hidden">
@@ -18,9 +18,9 @@ const Header = () => {
         </div>
 
         {/* Mobil */}
-        <div className="flex justify-between items-center mt-4 md:hidden">
+        <div className="flex justify-between items-center md:hidden">
           <BurgerMenu />
-          <div className="flex items-center gap-6">
+          <div className="flex items-center">
             <Search />
             <Basket />
           </div>
@@ -34,13 +34,13 @@ const Header = () => {
             <Logo />
           </div>
 
-          <div className="flex justify-end items-center gap-4">
+          <div className="flex justify-end items-center gap-2">
             <Search />
             <Basket />
           </div>
         </div>
       </div>
-      <div className="hidden md:block">
+      <div className="maxwidth hidden md:block">
         <Menu />
       </div>
     </div>

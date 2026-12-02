@@ -11,7 +11,7 @@ const Search = () => {
         <input type="text" placeholder="Søg..." className={`bg-gray-200 rounded-full py-2 px-4 outline-none transition-all duration-300 ${isHover ? "w-64 opacity-100" : "w-0 opacity-0"}`} />
 
         <button className="absolute z-10 right-0 p-2">
-          <IoIosSearch size={24} />
+          <IoIosSearch size={28} />
         </button>
       </div>
     </div>
