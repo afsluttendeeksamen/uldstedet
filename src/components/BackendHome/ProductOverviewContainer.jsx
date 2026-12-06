@@ -1,10 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+
 import BackendProductCard from "./BackendProductCard";
+import CtaButton from "../GlobalComponents/CtaButton";
 
 export default function ProductOverviewContainer() {
   const [products, setProducts] = useState([]);
+  const router = useRouter();
 
   useEffect(() => {
     const fetchProducts = async () => {
@@ -23,9 +27,15 @@ export default function ProductOverviewContainer() {
 
   return (
     <section>
-      {products.map((product) => (
-        <BackendProductCard key={product.id} id={product.id} title={product.name} />
-      ))}
+      <div className="flex justify-between">
+        <h1>Produktliste</h1>
+        <CtaButton cta_button_text="Tilføj nyt produkt" onClick={() => router.push("/BackendForm")} />
+      </div>
+      <div>
+        {products.map((product, index) => (
+          <BackendProductCard key={product.id} id={product.id} title={product.name} index={index} />
+        ))}
+      </div>
     </section>
   );
 }
