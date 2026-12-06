@@ -27,7 +27,7 @@ export default function ProductSite() {
   }, [router]);
   return (
     <>
-      <Header middel_text={"MedarbejderPortal"} showMenu={false} />
+      <Header middel_text={"MedarbejderPortal"} backend={true} />
       <ProductOverviewContainer />
     </>
   );
