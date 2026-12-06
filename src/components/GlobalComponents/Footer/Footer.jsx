@@ -41,7 +41,7 @@ const Footer = () => {
                 </Link>
               </li>
               <li>
-                <Link href="/LogIn" className="hover:underline">
+                <Link href="/BackendHome" className="hover:underline">
                   Medarbejderportal
                 </Link>
               </li>
