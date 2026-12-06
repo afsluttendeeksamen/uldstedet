@@ -4,14 +4,14 @@ import Logo from "./Logo";
 import Menu from "./Menu";
 import Search from "./Search";
 import BurgerMenu from "./Burgermenu";
+import { HiArrowLongRight } from "react-icons/hi2";
 
-const Header = () => {
+const Header = ({ left_text, middel_text, right_text, backend = false }) => {
   return (
-  <div>
-      <Banner />
+    <div>
+      <Banner left_text={left_text} middel_text={middel_text} right_text={right_text} />
 
       <div className="maxwidth mt-6">
-
         {/* Logo */}
         <div className="flex justify-center md:hidden">
           <Logo />
@@ -35,13 +35,26 @@ const Header = () => {
           </div>
 
           <div className="flex justify-end items-center gap-2">
-            <Search />
-            <Basket />
+            {backend ? (
+              <button className="flex gap-4 items-center hover:underline cursor-pointer">
+                <HiArrowLongRight />
+                Gå til webshop
+              </button>
+            ) : (
+              <>
+                <Search />
+                <Basket />
+              </>
+            )}
           </div>
         </div>
       </div>
       <div className="maxwidth hidden mt-4 mb-6 md:block">
-        <Menu />
+        {!backend && (
+          <div className="maxwidth hidden mt-4 mb-6 md:block">
+            <Menu />
+          </div>
+        )}
       </div>
     </div>
   );
