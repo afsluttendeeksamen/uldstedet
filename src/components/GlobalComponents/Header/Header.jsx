@@ -5,13 +5,12 @@ import Menu from "./Menu";
 import Search from "./Search";
 import BurgerMenu from "./Burgermenu";
 
-const Header = () => {
+const Header = ({ left_text, middel_text, right_text, showMenu = true }) => {
   return (
-  <div>
-      <Banner />
+    <div>
+      <Banner left_text={left_text} middel_text={middel_text} right_text={right_text} />
 
       <div className="maxwidth mt-6">
-
         {/* Logo */}
         <div className="flex justify-center md:hidden">
           <Logo />
@@ -41,7 +40,11 @@ const Header = () => {
         </div>
       </div>
       <div className="maxwidth hidden mt-4 mb-6 md:block">
-        <Menu />
+        {showMenu && (
+          <div className="maxwidth hidden mt-4 mb-6 md:block">
+            <Menu />
+          </div>
+        )}
       </div>
     </div>
   );

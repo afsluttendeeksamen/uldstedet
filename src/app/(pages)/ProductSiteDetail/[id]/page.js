@@ -20,7 +20,7 @@ const productSiteDetail = async ({ params }) => {
 
   return (
     <>
-      <Header />
+      <Header left_text={"Fri fragt på ordre over 500 DKK"} middel_text={"1-5 dages levering"} right_text={"Tlf: +45 45 88 10 88"} />
       <ProductContainer product={product} />
       <LatestContainer />
       <Footer />
