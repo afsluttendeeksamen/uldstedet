@@ -6,7 +6,7 @@ import Link from "next/link";
 
 const Footer = () => {
   return (
-    <footer className="p-[2rem] bg-[var(--color-card-bg)] relative">
+    <footer className="p-[2rem] bg-[var(--color-card-bg)] relative maxWidth">
       <section className="grid grid-cols-1 min-[900px]:grid-cols-3">
         <div className="min-[900]:order-2">
           <Newsletter />
