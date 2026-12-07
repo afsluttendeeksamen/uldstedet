@@ -8,7 +8,7 @@ import Footer from "@/components/GlobalComponents/Footer/Footer";
 
 export default function Home() {
   return (
-    <div>
+    <>
       <Header left_text={"Fri fragt på ordre over 500 DKK"} middel_text={"1-5 dages levering"} right_text={"Tlf: +45 45 88 10 88"} />
       <main className="flex flex-col gap-[var(--spacing-4xl)]">
         <Hero />
@@ -18,6 +18,6 @@ export default function Home() {
         <VisitUsContainer />
       </main>
       <Footer />
-    </div>
+    </>
   );
 }

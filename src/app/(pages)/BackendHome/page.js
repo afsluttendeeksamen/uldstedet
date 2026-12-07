@@ -28,7 +28,9 @@ export default function ProductSite() {
   return (
     <>
       <Header middel_text={"MedarbejderPortal"} backend={true} />
-      <ProductOverviewContainer />
+      <main>
+        <ProductOverviewContainer />
+      </main>
     </>
   );
 }

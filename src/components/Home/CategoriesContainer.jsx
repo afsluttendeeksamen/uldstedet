@@ -3,7 +3,7 @@ import Link from "next/link";
 
 const CategoriesContainer = () => {
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 px-[2rem]">
       <Link href="/ProductSite">
         <CategoriesCard category_image="/assets/categories/Category_Garn.png" category_image_alt_text="Garn" category="Garn" />
       </Link>
