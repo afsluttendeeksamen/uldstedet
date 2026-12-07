@@ -6,12 +6,14 @@ import Footer from "@/components/GlobalComponents/Footer/Footer";
 
 export default async function ProductSite({ searchParams }) {
   return (
-    <div>
+    <>
       <Header left_text={"Fri fragt på ordre over 500 DKK"} middel_text={"1-5 dages levering"} right_text={"Tlf: +45 45 88 10 88"} />
-      <SubHero img="/assets/garn_subhero.jpg" title="Garn" description="Gå på opdagelse i vores udvalg af garn i forskellige kvaliteter, farver og materialer – perfekt til dit næste kreative projekt." />
-      <ProductSiteCategoriesContainer />
-      <ProductSection searchParams={searchParams} />
+      <main>
+        <SubHero img="/assets/garn_subhero.jpg" title="Garn" description="Gå på opdagelse i vores udvalg af garn i forskellige kvaliteter, farver og materialer – perfekt til dit næste kreative projekt." />
+        <ProductSiteCategoriesContainer />
+        <ProductSection searchParams={searchParams} />
+      </main>
       <Footer />
-    </div>
+    </>
   );
 }

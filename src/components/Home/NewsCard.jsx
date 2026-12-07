@@ -11,10 +11,8 @@ import ProductCard from "../GlobalComponents/ProductCard";
 
 const NewsCard = ({ products }) => {
   return (
-    <div className="maxwidth mx-auto">
-      <h1 className="text-[length:var(--step-h1)] text-center mb-[var(--spacing-md)]">
-        Nyheder
-      </h1>
+    <div className="px-[2rem]">
+      <h1 className="text-center mb-[var(--spacing-md)]">Nyheder</h1>
 
       <div className="relative">
         <Swiper
@@ -42,12 +40,7 @@ const NewsCard = ({ products }) => {
         >
           {products.map((product) => (
             <SwiperSlide key={product.id}>
-              <ProductCard
-                id={product.id}
-                title={product.name}
-                price={product.price}
-                product_image={product.image_url}
-              />
+              <ProductCard id={product.id} title={product.name} price={product.price} product_image={product.image_url} />
             </SwiperSlide>
           ))}
         </Swiper>

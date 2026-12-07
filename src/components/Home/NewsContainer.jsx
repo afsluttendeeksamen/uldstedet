@@ -2,14 +2,11 @@ import NewsCard from "./NewsCard";
 
 const NewsContainer = async () => {
   try {
-    const response = await fetch(
-      "https://aevgsntdoygowqbnpyil.supabase.co/rest/v1/yarn?select=*&order=created_at.desc&limit=6",
-      {
-        headers: {
-          apikey: process.env.NEXT_PUBLIC_API_KEY,
-        },
-      }
-    );
+    const response = await fetch("https://aevgsntdoygowqbnpyil.supabase.co/rest/v1/yarn?select=*&order=created_at.desc&limit=6", {
+      headers: {
+        apikey: process.env.NEXT_PUBLIC_API_KEY,
+      },
+    });
 
     const products = await response.json();
 
@@ -19,7 +16,6 @@ const NewsContainer = async () => {
     }
 
     return <NewsCard products={products} />;
-
   } catch (error) {
     console.log("Fetch fejl:", error);
     return <p>Der skete en fejl.</p>;

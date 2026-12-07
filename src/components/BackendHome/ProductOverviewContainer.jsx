@@ -26,7 +26,7 @@ export default function ProductOverviewContainer() {
   }, []);
 
   return (
-    <section>
+    <section className="px-[2rem]">
       <div className="flex justify-between">
         <h1>Produktliste</h1>
         <CtaButton cta_button_text="Tilføj nyt produkt" onClick={() => router.push("/BackendForm")} />

@@ -1,28 +1,13 @@
 @import "tailwindcss";
 
 /* Desktop */
-.maxwidth {
+
+main,
+.maxWidth {
   width: 100%;
   max-width: 1280px;
   margin-inline: auto;
-  padding-inline: 32px;
-  box-sizing: border-box;
 }
-
-/* Tablet */
-@media {
-  .maxwidth {
-    max-width: 1024px;
-  }
-}
-
-/* Mobil */
-@media {
-  .maxwidth {
-    max-width: 767px;
-  }
-}
-
 /************ Typografi ********/
 
 h1 {
@@ -39,4 +24,20 @@ h3 {
 
 h4 {
   font-size: var(--step-h4);
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+li,
+button {
+  font-family: var(--font-inria-serif);
+}
+
+/************* Farver *************/
+
+.primaryBackground {
+  background-color: var(--color-card-bg);
 }

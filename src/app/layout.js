@@ -19,9 +19,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="da" className={`${inriaSerif.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col font-[family-name:var(--font-inria-serif)]">
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
