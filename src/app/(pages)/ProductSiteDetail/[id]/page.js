@@ -7,22 +7,32 @@ const productSiteDetail = async ({ params }) => {
   const { id } = await params;
   console.log(id);
 
-  const response = await fetch(`https://aevgsntdoygowqbnpyil.supabase.co/rest/v1/yarn?id=eq.${id}&select=*`, {
+  const response_yarn = await fetch(`https://aevgsntdoygowqbnpyil.supabase.co/rest/v1/yarn?id=eq.${id}&select=*`, {
     headers: {
       apikey: process.env.NEXT_PUBLIC_API_KEY,
     },
     cache: "no-store",
   });
 
-  const products = await response.json();
+  const products = await response_yarn.json();
   const product = products[0];
   console.log(product);
+
+  const response_colors = await fetch(`https://aevgsntdoygowqbnpyil.supabase.co/rest/v1/${product.key}`, {
+    headers: {
+      apikey: process.env.NEXT_PUBLIC_API_KEY,
+    },
+    cache: "no-store",
+  });
+
+  const colors = await response_colors.json();
+  console.log(colors);
 
   return (
     <>
       <Header left_text={"Fri fragt på ordre over 500 DKK"} middel_text={"1-5 dages levering"} right_text={"Tlf: +45 45 88 10 88"} />
       <main>
-        <ProductContainer product={product} />
+        <ProductContainer product={product} colors={colors} />
         <LatestContainer />
       </main>
       <Footer />
