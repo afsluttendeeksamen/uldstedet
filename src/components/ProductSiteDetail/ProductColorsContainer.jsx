@@ -1,23 +1,11 @@
 import ProductColorsCard from "./ProductColorsCard";
 
-const ProductColorsContainer = () => {
+const ProductColorsContainer = ({ colors, setSeletedColor }) => {
   return (
     <section className="flex flex-wrap gap-4">
-      <ProductColorsCard product_color_image="/assets/Color_test.jpg" product_color_image_alt="100" product_color_number="100" />
-      <ProductColorsCard product_color_image="/assets/Color_test.jpg" product_color_image_alt="100" product_color_number="100" />
-      <ProductColorsCard product_color_image="/assets/Color_test.jpg" product_color_image_alt="100" product_color_number="100" />
-      <ProductColorsCard product_color_image="/assets/Color_test.jpg" product_color_image_alt="100" product_color_number="100" />
-      <ProductColorsCard product_color_image="/assets/Color_test.jpg" product_color_image_alt="100" product_color_number="100" />
-      <ProductColorsCard product_color_image="/assets/Color_test.jpg" product_color_image_alt="100" product_color_number="100" />
-      <ProductColorsCard product_color_image="/assets/Color_test.jpg" product_color_image_alt="100" product_color_number="100" />
-      <ProductColorsCard product_color_image="/assets/Color_test.jpg" product_color_image_alt="100" product_color_number="100" />
-      <ProductColorsCard product_color_image="/assets/Color_test.jpg" product_color_image_alt="100" product_color_number="100" />
-      <ProductColorsCard product_color_image="/assets/Color_test.jpg" product_color_image_alt="100" product_color_number="100" />
-      <ProductColorsCard product_color_image="/assets/Color_test.jpg" product_color_image_alt="100" product_color_number="100" />
-      <ProductColorsCard product_color_image="/assets/Color_test.jpg" product_color_image_alt="100" product_color_number="100" />
-      <ProductColorsCard product_color_image="/assets/Color_test.jpg" product_color_image_alt="100" product_color_number="100" />
-      <ProductColorsCard product_color_image="/assets/Color_test.jpg" product_color_image_alt="100" product_color_number="100" />
-      <ProductColorsCard product_color_image="/assets/Color_test.jpg" product_color_image_alt="100" product_color_number="100" />
+      {colors.map((color, i) => (
+        <ProductColorsCard key={i} setSeletedColor={setSeletedColor} color_id={color.id} product_color_image={color.image_color} product_color_image_alt={`${color.number} ${color.name}`} product_color_number={color.number} />
+      ))}
     </section>
   );
 };

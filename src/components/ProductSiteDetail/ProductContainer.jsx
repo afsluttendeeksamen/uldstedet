@@ -1,20 +1,24 @@
-import ProductImage from "../GlobalComponents/ProductImage";
+"use client";
+import ProductImage from "./ProductImage";
 import ProductColorsContainer from "./ProductColorsContainer";
 import ProductInformationContainer from "./ProductInformationContainer";
 import ByeContainer from "./BuyContainer";
+import { useState } from "react";
 
-const ProductContainer = ({ product }) => {
+const ProductContainer = ({ product, colors }) => {
+  const [seletedColor, setSeletedColor] = useState(1);
+  console.log(`seletedColor = ${seletedColor}`);
   return (
     <section className="p-[2rem] grid grid-cols-1 lg:grid-cols-2 gap-20">
       <div className="">
-        <ProductImage detail_product_image={product.image_url} />
+        <ProductImage colors={colors} seletedColor={seletedColor} />
       </div>
       <div>
         <h1>{product.name}</h1>
         <h4>{product.material}</h4>
         <ProductInformationContainer gauge={product.gauge} recommended_needles={product.recommended_needles} length={product.length} washing_instructions={product.washing_instructions} />
-        <ProductColorsContainer />
-        <ByeContainer product_id={product.id} product_name={product.name} product_price={product.price} product_image={product.image_url} />
+        <ProductColorsContainer setSeletedColor={setSeletedColor} colors={colors} />
+        <ByeContainer seletedColor={seletedColor} colors={colors} product_id={product.id} product_name={product.name} product_price={product.price} product_image={product.image_url} />
         <h4>Beskrivelse</h4>
         <div className="bg-black/30 w-full h-[1px]"></div>
         <p>{product.description}</p>
