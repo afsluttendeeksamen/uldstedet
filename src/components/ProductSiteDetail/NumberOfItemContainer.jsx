@@ -2,7 +2,10 @@
 
 import { AiOutlinePlus, AiOutlineMinus } from "react-icons/ai";
 
-const NumberOfItemContainer = ({ product_price, quantity, setQuantity }) => {
+const NumberOfItemContainer = ({ product_price, quantity, setQuantity, inventory, expected_inventory }) => {
+  // Bestemmer det makimale antal produkter man kan ligge i kurven
+  const maxQuantity = inventory !== 0 ? inventory : expected_inventory;
+
   return (
     <section className="flex gap-4">
       <div className="flex gap-2">
@@ -17,7 +20,7 @@ const NumberOfItemContainer = ({ product_price, quantity, setQuantity }) => {
           onChange={(e) => {
             const value = Number(e.target.value);
 
-            if (value >= 1 && value <= 20) {
+            if (value >= 1 && value <= maxQuantity) {
               setQuantity(value);
             } else {
               setQuantity(1);
@@ -25,7 +28,7 @@ const NumberOfItemContainer = ({ product_price, quantity, setQuantity }) => {
           }}
         />
 
-        <button className="bg-white shadow py-2 px-1 cursor-pointer" onClick={() => setQuantity(Math.min(20, quantity + 1))}>
+        <button className="bg-white shadow py-2 px-1 cursor-pointer" onClick={() => setQuantity(Math.min(maxQuantity, quantity + 1))}>
           <AiOutlinePlus />
         </button>
       </div>

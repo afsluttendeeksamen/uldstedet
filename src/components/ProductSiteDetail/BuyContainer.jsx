@@ -6,8 +6,7 @@ import NumberOfItemContainer from "./NumberOfItemContainer";
 import CtaButton from "../GlobalComponents/CtaButton";
 import useCart from "@/store/cart";
 
-const BuyContainer = ({ product_id, product_name, product_price, colors, seletedColor }) => {
-  const [quantity, setQuantity] = useState(1);
+const BuyContainer = ({ product_id, product_name, product_price, colors, seletedColor, quantity, setQuantity }) => {
   const [showMessage, setShowMessage] = useState(false);
   const { setCart } = useCart();
 
@@ -43,7 +42,7 @@ const BuyContainer = ({ product_id, product_name, product_price, colors, seleted
       </div>
 
       <div>
-        <NumberOfItemContainer product_price={product_price} setQuantity={setQuantity} quantity={quantity} />
+        <NumberOfItemContainer product_price={product_price} setQuantity={setQuantity} quantity={quantity} inventory={colors[seletedColor].inventory} expected_inventory={colors[seletedColor].expected_inventory} />
         <CtaButton cta_button_text="Læg i kurv" onClick={handleAddToCart} />
       </div>
     </section>
