@@ -12,7 +12,7 @@ const BuyContainer = ({ product_id, product_name, product_price, colors, seleted
 
   // Funnktion som tilføjer produkt til kurv
   const handleAddToCart = () => {
-    setCart({ id: product_id, title: product_name, price: product_price, img: colors[seletedColor].image_color }, quantity);
+    setCart({ id: product_id, title: product_name, price: product_price, img: colors[seletedColor].image_full }, quantity);
 
     // Viser en besked i 3 sekunder når produktet er lagt i kurven
     setShowMessage(true);
