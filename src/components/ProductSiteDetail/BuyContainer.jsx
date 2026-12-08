@@ -6,31 +6,20 @@ import NumberOfItemContainer from "./NumberOfItemContainer";
 import CtaButton from "../GlobalComponents/CtaButton";
 import useCart from "@/store/cart";
 
-const BuyContainer = ({ product_id, product_name, product_price, product_image, colors, seletedColor }) => {
-  const [quantity, setQuantity] = useState(0);
+const BuyContainer = ({ product_id, product_name, product_price, colors, seletedColor, quantity, setQuantity }) => {
   const [showMessage, setShowMessage] = useState(false);
-
   const { setCart } = useCart();
 
+  // Funnktion som tilføjer produkt til kurv
   const handleAddToCart = () => {
-    setCart(
-      {
-        id: product_id,
-        title: product_name,
-        price: product_price,
-        img: product_image,
-      },
-      quantity
-    );
+    setCart({ id: product_id, title: product_name, price: product_price, img: colors[seletedColor].image_full }, quantity);
 
+    // Viser en besked i 3 sekunder når produktet er lagt i kurven
     setShowMessage(true);
 
     setTimeout(() => {
       setShowMessage(false);
     }, 3000);
-
-    console.log("Kurvens indhold:", useCart.getState().cart);
-    console.log("Produktbillede:", product_image);
   };
 
   return (
@@ -46,19 +35,14 @@ const BuyContainer = ({ product_id, product_name, product_price, product_image, 
 
         <div>
           <p>
-            {product_name}{" "}
-            <span>
-              {colors[seletedColor].name} <span>{colors[seletedColor].number}</span>
-            </span>
+            {product_name} {colors[seletedColor].name} {colors[seletedColor].number}
           </p>
-          <p></p>
           <p>På lager</p>
         </div>
       </div>
 
       <div>
-        <NumberOfItemContainer product_price={product_price} onQuantityChange={setQuantity} />
-
+        <NumberOfItemContainer product_price={product_price} setQuantity={setQuantity} quantity={quantity} inventory={colors[seletedColor].inventory} expected_inventory={colors[seletedColor].expected_inventory} />
         <CtaButton cta_button_text="Læg i kurv" onClick={handleAddToCart} />
       </div>
     </section>
