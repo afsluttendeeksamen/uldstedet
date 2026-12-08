@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -7,13 +6,8 @@ import NumberOfItemContainer from "./NumberOfItemContainer";
 import CtaButton from "../GlobalComponents/CtaButton";
 import useCart from "@/store/cart";
 
-const BuyContainer = ({
-  product_id,
-  product_name,
-  product_price,
-  product_image,
-}) => {
-  const [quantity, setQuantity] = useState(1);
+const BuyContainer = ({ product_id, product_name, product_price, product_image, colors }) => {
+  const [quantity, setQuantity] = useState(0);
   const [showMessage, setShowMessage] = useState(false);
 
   const { setCart } = useCart();
@@ -41,7 +35,6 @@ const BuyContainer = ({
 
   return (
     <section className="bg-[var(--color-card-bg)] p-4 flex justify-between flex-wrap gap-x-30">
-
       {showMessage && (
         <div className="fixed top-5 right-5 z-50 bg-white shadow-lg rounded-lg p-4">
           <p>✓ Produktet er lagt i kurven</p>
@@ -49,30 +42,19 @@ const BuyContainer = ({
       )}
 
       <div className="flex gap-4">
-        <Image
-          className="rounded-full w-[50px] h-[50px]"
-          src={product_image}
-          width={50}
-          height={50}
-          alt={product_name}
-        />
+        <Image className="rounded-full w-[50px] h-[50px]" src={product_image} width={50} height={50} alt={product_name} />
 
         <div>
           <p>{product_name}</p>
+          <p>{colors.name}</p>
           <p>På lager</p>
         </div>
       </div>
 
       <div>
-        <NumberOfItemContainer
-          product_price={product_price}
-          onQuantityChange={setQuantity}
-        />
+        <NumberOfItemContainer product_price={product_price} onQuantityChange={setQuantity} />
 
-        <CtaButton
-          cta_button_text="Læg i kurv"
-          onClick={handleAddToCart}
-        />
+        <CtaButton cta_button_text="Læg i kurv" onClick={handleAddToCart} />
       </div>
     </section>
   );

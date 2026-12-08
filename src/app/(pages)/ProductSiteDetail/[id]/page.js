@@ -18,7 +18,7 @@ const productSiteDetail = async ({ params }) => {
   const product = products[0];
   console.log(product);
 
-  const response_colors = await fetch(`https://aevgsntdoygowqbnpyil.supabase.co/rest/v1/${product.key}`, {
+  const response_colors = await fetch(`https://aevgsntdoygowqbnpyil.supabase.co/rest/v1/${product.key}?order=id.asc`, {
     headers: {
       apikey: process.env.NEXT_PUBLIC_API_KEY,
     },
