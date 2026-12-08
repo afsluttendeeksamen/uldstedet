@@ -18,7 +18,7 @@ const ProductContainer = ({ product, colors }) => {
         <h4>{product.material}</h4>
         <ProductInformationContainer gauge={product.gauge} recommended_needles={product.recommended_needles} length={product.length} washing_instructions={product.washing_instructions} />
         <ProductColorsContainer setSeletedColor={setSeletedColor} colors={colors} />
-        <ByeContainer colors={colors} product_id={product.id} product_name={product.name} product_price={product.price} product_image={product.image_url} />
+        <ByeContainer seletedColor={seletedColor} colors={colors} product_id={product.id} product_name={product.name} product_price={product.price} product_image={product.image_url} />
         <h4>Beskrivelse</h4>
         <div className="bg-black/30 w-full h-[1px]"></div>
         <p>{product.description}</p>

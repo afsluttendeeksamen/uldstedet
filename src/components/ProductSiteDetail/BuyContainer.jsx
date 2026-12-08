@@ -6,7 +6,7 @@ import NumberOfItemContainer from "./NumberOfItemContainer";
 import CtaButton from "../GlobalComponents/CtaButton";
 import useCart from "@/store/cart";
 
-const BuyContainer = ({ product_id, product_name, product_price, product_image, colors }) => {
+const BuyContainer = ({ product_id, product_name, product_price, product_image, colors, seletedColor }) => {
   const [quantity, setQuantity] = useState(0);
   const [showMessage, setShowMessage] = useState(false);
 
@@ -42,11 +42,16 @@ const BuyContainer = ({ product_id, product_name, product_price, product_image, 
       )}
 
       <div className="flex gap-4">
-        <Image className="rounded-full w-[50px] h-[50px]" src={product_image} width={50} height={50} alt={product_name} />
+        <Image className="rounded-full w-[50px] h-[50px]" src={colors[seletedColor].image_color} width={50} height={50} alt={product_name} />
 
         <div>
-          <p>{product_name}</p>
-          <p>{colors.name}</p>
+          <p>
+            {product_name}{" "}
+            <span>
+              {colors[seletedColor].name} <span>{colors[seletedColor].number}</span>
+            </span>
+          </p>
+          <p></p>
           <p>På lager</p>
         </div>
       </div>
