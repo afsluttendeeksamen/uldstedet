@@ -1,50 +1,37 @@
 "use client";
 
 import { AiOutlinePlus, AiOutlineMinus } from "react-icons/ai";
-import { useState } from "react";
 
-const NumberOfItemContainer = ({ product_price, onQuantityChange }) => {
-  const [numberOfItems, setNumberOfItems] = useState(1);
-
-  const updateQuantity = (quantity) => {
-    setNumberOfItems(quantity);
-    onQuantityChange(quantity);
-  };
-
+const NumberOfItemContainer = ({ product_price, quantity, setQuantity }) => {
   return (
     <section className="flex gap-4">
       <div className="flex gap-2">
-        <button
-          className="bg-white shadow py-2 p-1 cursor-pointer"
-          onClick={() => updateQuantity(Math.max(1, numberOfItems - 1))}
-        >
+        <button className="bg-white shadow py-2 p-1 cursor-pointer" onClick={() => setQuantity(Math.max(1, quantity - 1))}>
           <AiOutlineMinus />
         </button>
 
         <input
-          className="bg-white w-6 text-center shadow [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+          className="bg-white w-10 text-center shadow [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
           type="number"
-          value={numberOfItems}
-          min={1}
-          max={5}
+          value={quantity}
           onChange={(e) => {
             const value = Number(e.target.value);
-            if (value >= 1 && value <= 5) {
-              updateQuantity(value);
+
+            if (value >= 1 && value <= 20) {
+              setQuantity(value);
+            } else {
+              setQuantity(1);
             }
           }}
         />
 
-        <button
-          className="bg-white shadow py-2 px-1 cursor-pointer"
-          onClick={() => updateQuantity(Math.min(5, numberOfItems + 1))}
-        >
+        <button className="bg-white shadow py-2 px-1 cursor-pointer" onClick={() => setQuantity(Math.min(20, quantity + 1))}>
           <AiOutlinePlus />
         </button>
       </div>
 
       <div>
-        <p>{product_price * numberOfItems} DKK</p>
+        <p>{product_price * quantity} DKK</p>
       </div>
     </section>
   );
