@@ -4,10 +4,12 @@ import Link from "next/link";
 import {z} from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useRouter } from "next/navigation";
 
 const uploadFormSchema = z.object({
   name: z.string().min(1,"Navn er pålrævet"),
   brand: z.string().min(1,"Mærke er pålrævet"),
+  price: z.string().min(1,"Pris er pålrævet"),
   material: z.string().min(1,"Materiale er pålrævet"),
   gauge: z.string().min(1,"Strikkefasthed er pålrævet"),
   recommended_needles: z.string().min(1,"Anbefaldet pinde er pålrævet"),
@@ -17,10 +19,12 @@ const uploadFormSchema = z.object({
 });
 
 const UploadForm = () => {
+  const router = useRouter();
     const { 
       register, 
       handleSubmit,
-      reset 
+      reset,
+      formState: { isSubmitting, isSubmitSuccessful }, 
     } = useForm({
         resolver: zodResolver(uploadFormSchema),
         mode: "onChange",
@@ -51,9 +55,9 @@ const onSubmit = async (data) => {
 }),
 });
 
-reset();
 };
 
+console.log("isSubmitSuccessful:", isSubmitSuccessful);
 
 
     return ( 
@@ -81,6 +85,7 @@ reset();
                 />
                   <input
                   {...register("gauge")}
+                placeholder="Strikkefasthed"
                  type="text"
                  name="gauge"
                 />
@@ -116,7 +121,19 @@ reset();
                  type="text"
                   name="description"
                 />
-                <button type="submit">Gem</button>
+            <button disabled={isSubmitting} type="submit">
+              {isSubmitting ? "Uploader..." : "Upload produkt"}
+            </button>
+            {isSubmitSuccessful && (
+            <dialog open>
+              <p>Produktet er blevet uploadet!</p>
+              <form method="dialog">
+                <button onClick={() => reset()}> Upload nyt produkt </button>
+                <button onClick={() => router.push("/BackendHome")}>Gå tilbage til produktlisten</button>
+               
+              </form>
+            </dialog>
+          )}
             </form>
             <Link href="/BackendHome">Gå tilbage til produktlisten</Link>
 
