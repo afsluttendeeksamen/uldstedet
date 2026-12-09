@@ -2,6 +2,8 @@
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { RiImageAddLine } from "react-icons/ri";
+import { useState } from "react";
 
 const uploadFormSchema = z.object({
   color: z.string().min(1, "Navn er pålrævet"),
@@ -14,7 +16,6 @@ const uploadFormSchema = z.object({
 });
 
 const UploadColor = ({ setColorFormIsOpen }) => {
-  console.log("hej", setColorFormIsOpen);
   const {
     register,
     handleSubmit,
@@ -92,8 +93,24 @@ const UploadColor = ({ setColorFormIsOpen }) => {
         <input {...register("publish")} placeholder="Publish" type="number" name="publish" />
         <input {...register("expected_inventory")} placeholder="Forventet lager" type="number" name="expected_inventory" />
         <input {...register("expected_inventory_date")} placeholder="Forventet leveringsdato" type="number" name="expected_inventory_date" />
-        <input {...register("image_full")} type="file" accept="image/*" name="image_full" />
-        <input {...register("image_color")} type="file" accept="image/*" name="image_color" />
+
+        <div className="bg-[var(--color-card-bg)] p-4 w-fit text-center">
+          <label htmlFor="image_full">
+            <RiImageAddLine className="w-10 h-10 mx-auto" />
+            Vælg billede
+          </label>
+        </div>
+
+        <input {...register("image_full")} type="file" accept="image/*" name="image_full" id="image_full" hidden />
+
+        <div className="bg-[var(--color-card-bg)] p-4 w-fit text-center">
+          <label htmlFor="image_color">
+            <RiImageAddLine className="w-10 h-10 mx-auto" />
+            Vælg billede
+          </label>
+        </div>
+
+        <input {...register("image_color")} type="file" accept="image/*" name="image_color" id="image_color" hidden />
 
         <button type="submit" disabled={isSubmitting}>
           {isSubmitting ? "Uploader..." : "Upload farve"}
