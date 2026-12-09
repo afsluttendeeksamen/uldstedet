@@ -1,53 +1,117 @@
+"use client";
+import {z} from "zod";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useRouter } from "next/navigation";
+
+const uploadFormSchema = z.object({
+  color: z.string().min(1,"Navn er pålrævet"),
+  number: z.string().min(1,"Farvekode er pålrævet"),
+  inventory: z.string().min(1,"Lager er pålrævet"),
+  status: z.string().min(1,"Status er pålrævet"),
+  publish: z.string().min(1,"Publish er pålrævet"),
+});
+
 const UploadColor = () => {
+    const { 
+      register, 
+      handleSubmit,
+      reset,
+      formState: { isSubmitting, isSubmitSuccessful }, 
+    } = useForm({
+        resolver: zodResolver(uploadFormSchema),
+        mode: "onChange",
+    });
+
+    const onSubmit = async (data) => {
+        console.log("Form data:", data);
+  await new Promise((resolve) => setTimeout(resolve, 1000));
+  await fetch("https://aevgsntdoygowqbnpyil.supabase.co/rest/v1/cashmereKlassik", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+
+    },
+    body: JSON.stringify({
+      created_at: "2026-11-30 17:56:59.019597+00",
+      name: data.color,
+      number: data.number,
+      inventory: data.inventory,
+      status: true,
+      publish: "2026-11-30 17:56:59.019597+00",
+      expected_inventory: data.expected_inventory || null,
+      expected_inventory_date: data.expected_inventory_date || null,
+      image_full: data.image_full,
+      image_color: data.image_color,
+}),
+});
+reset();
+
+};
+
     return ( 
         <section>
             <h1>Upload farve</h1>
-            <form>
+            <form onSubmit={handleSubmit(onSubmit)}>
                 <input
+                 {...register("color")}
                 placeholder="Farvenavn"
                  type="text"
                  name="color"
                 />
                   <input
+                   {...register("number")}
                   placeholder="Farvekode"
                  type="number"
                  name="number"
                 /> 
                 <input
+                  {...register("inventory")}
                   placeholder="Lager"
                  type="number"
                  name="inventory"
                 />
                  <input
+                  {...register("status")}
                   placeholder="Status"
                  type="number"
                  name="status"
                 />
                  <input
+                  {...register("publish")}
                   placeholder="Publish"
                  type="number"
                  name="publish"
                 />
                  <input
+                {...register("expected_inventory")}
                   placeholder="Forventet lager"
                  type="number"
                  name="expected_inventory"
                 />
                  <input
+                  {...register("expected_inventory_date")}
                   placeholder="Forventet leveringsdato"
                  type="number"
                  name="expected_inventory_date"
                 />
                 <input
+                {...register("image_full")}
                 type="file"
                 accept="image/*"
                 name="image_full"
                 />
                  <input
+                {...register("image_color")}
                 type="file"
                 accept="image/*"
                 name="image_color"
                 />
+
+                <button type="submit" disabled={isSubmitting}>
+                  {isSubmitting ? "Uploader..." : "Upload farve"}
+                </button>
             </form>
         </section>
      );
