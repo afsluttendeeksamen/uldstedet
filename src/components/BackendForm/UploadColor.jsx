@@ -13,7 +13,8 @@ const uploadFormSchema = z.object({
   image_color: z.any(),
 });
 
-const UploadColor = () => {
+const UploadColor = ({ setColorFormIsOpen }) => {
+  console.log("hej", setColorFormIsOpen);
   const {
     register,
     handleSubmit,
@@ -71,7 +72,13 @@ const UploadColor = () => {
         image_color: `https://aevgsntdoygowqbnpyil.supabase.co/storage/v1/object/public/yarn_images/yarn_colors/Cashmere_klassik/image_color/${colorFile.name}`,
       }),
     });
+
     reset();
+
+    // Lukker farveformularen efter 1 sekund
+    setTimeout(() => {
+      setColorFormIsOpen(false);
+    }, 1000);
   };
 
   return (

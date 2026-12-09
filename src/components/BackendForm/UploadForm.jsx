@@ -1,10 +1,12 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
+import UploadColor from "./UploadColor";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
 
 // Zod skema til live valideringen
 const uploadFormSchema = z.object({
@@ -20,6 +22,7 @@ const uploadFormSchema = z.object({
 });
 
 const UploadForm = () => {
+  const [colorFormIsOpen, setColorFormIsOpen] = useState(false);
   const router = useRouter();
 
   const {
@@ -71,7 +74,7 @@ const UploadForm = () => {
         <input {...register("meter")} placeholder="Løbelængde" type="text" name="meter" />
         <input {...register("washing_instructions")} placeholder="Vask" type="text" name="washing_instructions" />
 
-        <button>Vælg farve</button>
+        <button onClick={() => setColorFormIsOpen(true)}>Tilføj farve</button>
         <input {...register("price")} placeholder="Pris" type="number" name="price" />
         <input {...register("description")} placeholder="Beskrivelse" type="text" name="description" />
         <button disabled={isSubmitting} type="submit">
@@ -88,6 +91,7 @@ const UploadForm = () => {
         )}
       </form>
       <Link href="/BackendHome">Gå tilbage til produktlisten</Link>
+      {colorFormIsOpen && <UploadColor setColorFormIsOpen={setColorFormIsOpen} />}
     </section>
   );
 };
