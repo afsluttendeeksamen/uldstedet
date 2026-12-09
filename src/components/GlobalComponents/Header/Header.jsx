@@ -3,7 +3,6 @@ import Basket from "./Basket";
 import Logo from "./Logo";
 import Menu from "./Menu";
 import Search from "./Search";
-import BurgerMenu from "./Burgermenu";
 import { HiArrowLongRight } from "react-icons/hi2";
 
 const Header = ({ left_text, middel_text, right_text, backend = false }) => {
@@ -19,7 +18,7 @@ const Header = ({ left_text, middel_text, right_text, backend = false }) => {
 
         {/* Mobil */}
         <div className="flex justify-between items-center md:hidden">
-          <BurgerMenu />
+          <Menu />
           <div className="flex items-center">
             <Search />
             <Basket />
