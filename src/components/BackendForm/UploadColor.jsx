@@ -68,12 +68,11 @@ const UploadColor = ({ setColorFormIsOpen }) => {
         apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
       },
       body: JSON.stringify({
-        created_at: "2026-11-30 11:40:55",
         name: data.color,
         number: data.number,
         inventory: data.inventory,
         status: true,
-        publish: "2026-11-30 11:40:55",
+        publish: data.publish,
         expected_inventory: data.expected_inventory || null,
         expected_inventory_date: data.expected_inventory_date || null,
         image_full: `https://aevgsntdoygowqbnpyil.supabase.co/storage/v1/object/public/yarn_images/yarn_colors/Cashmere_klassik/image_full/${fullFile.name}`,
@@ -97,9 +96,9 @@ const UploadColor = ({ setColorFormIsOpen }) => {
         <input {...register("number")} placeholder="Farvekode" type="number" name="number" />
         <input {...register("inventory")} placeholder="Lager" type="number" name="inventory" />
         <input {...register("status")} placeholder="Status" type="number" name="status" />
-        <input {...register("publish")} placeholder="Publish" type="number" name="publish" />
+        <input {...register("publish")} placeholder="Publish" type="date" name="publish" />
         <input {...register("expected_inventory")} placeholder="Forventet lager" type="number" name="expected_inventory" />
-        <input {...register("expected_inventory_date")} placeholder="Forventet leveringsdato" type="number" name="expected_inventory_date" />
+        <input {...register("expected_inventory_date")} placeholder="Forventet leveringsdato" type="date" name="expected_inventory_date" />
         <h3>Produktbillede</h3>
         <div className="bg-[var(--color-card-bg)] p-4 w-[80%] text-center cursor-pointer hover:shadow-md hover:shadow-black/50">
           <label htmlFor="image_full">
