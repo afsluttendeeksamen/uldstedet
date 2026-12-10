@@ -62,7 +62,7 @@ const UploadForm = () => {
   };
 
   return (
-    <section>
+    <section className="relative">
       <h1>Udfyld formular</h1>
       <Image />
       <form onSubmit={handleSubmit(onSubmit)}>
@@ -91,7 +91,11 @@ const UploadForm = () => {
         )}
       </form>
       <Link href="/BackendHome">Gå tilbage til produktlisten</Link>
-      {colorFormIsOpen && <UploadColor setColorFormIsOpen={setColorFormIsOpen} />}
+      {colorFormIsOpen && (
+        <div className="absolute inset-0 flex justify-center items-center">
+          <UploadColor setColorFormIsOpen={setColorFormIsOpen} />
+        </div>
+      )}
     </section>
   );
 };

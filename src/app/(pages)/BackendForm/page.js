@@ -1,10 +1,13 @@
 import Header from "@/components/GlobalComponents/Header/Header";
 import UploadForm from "@/components/BackendForm/UploadForm";
+
 export default async function BakendForm() {
   return (
-    <div>
+    <div className="min-h-screen flex flex-col">
       <Header middel_text={"MedarbejderPortal"} backend={true} />
-      <UploadForm />
+      <main className="flex-1 flex justify-center">
+        <UploadForm />
+      </main>
     </div>
   );
 }

@@ -90,7 +90,7 @@ const UploadColor = ({ setColorFormIsOpen }) => {
   };
 
   return (
-    <section>
+    <section className="bg-white shadow-md shadow-black/50  p-8 w-[70%] z-10">
       <h1>Upload farve</h1>
       <form onSubmit={handleSubmit(onSubmit)}>
         <input {...register("color")} placeholder="Farvenavn" type="text" name="color" />
@@ -100,7 +100,6 @@ const UploadColor = ({ setColorFormIsOpen }) => {
         <input {...register("publish")} placeholder="Publish" type="number" name="publish" />
         <input {...register("expected_inventory")} placeholder="Forventet lager" type="number" name="expected_inventory" />
         <input {...register("expected_inventory_date")} placeholder="Forventet leveringsdato" type="number" name="expected_inventory_date" />
-        // Farve produktbillede
         <h3>Produktbillede</h3>
         <div className="bg-[var(--color-card-bg)] p-4 w-[80%] text-center cursor-pointer hover:shadow-md hover:shadow-black/50">
           <label htmlFor="image_full">
@@ -124,7 +123,6 @@ const UploadColor = ({ setColorFormIsOpen }) => {
           </label>
         </div>
         <input {...register("image_full", { onChange: (e) => setImageFull(e.target.files[0]) })} type="file" accept="image/*" id="image_full" hidden />
-        // Farvebillede
         <h3>Farvebillede</h3>
         <div className="bg-[var(--color-card-bg)] p-4 w-[80%] text-center cursor-pointer hover:shadow-md hover:shadow-black/50">
           <label htmlFor="image_color">
