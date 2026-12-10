@@ -45,7 +45,6 @@ const UploadForm = () => {
         apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
       },
       body: JSON.stringify({
-        created_at: "2026-11-30 17:56:59.019597+00",
         name: data.name,
         brand: data.brand,
         material: data.material,
@@ -62,7 +61,7 @@ const UploadForm = () => {
   };
 
   return (
-    <section className="relative">
+    <section>
       <h1>Udfyld formular</h1>
       <Image />
       <form onSubmit={handleSubmit(onSubmit)}>
