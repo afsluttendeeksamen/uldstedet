@@ -36,28 +36,25 @@ const UploadColor = ({ setColorFormIsOpen }) => {
   const onSubmit = async (data) => {
     await new Promise((resolve) => setTimeout(resolve, 1000));
 
-    const fullFile = data.image_full?.[0];
-    const colorFile = data.image_color?.[0];
-
     // Uploader image_full billde til supabase storage
-    const response = await fetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/yarn_images/yarn_colors/Cashmere_klassik/image_full/${fullFile.name}`, {
+    const response = await fetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/yarn_images/yarn_colors/Cashmere_klassik/image_full/${imageFull.name}`, {
       method: "POST",
       headers: {
         apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
-        "Content-Type": fullFile.type,
+        "Content-Type": imageFull.type,
       },
-      body: fullFile,
+      body: imageFull,
     });
 
     // Uploader image_color billede til supabase storage
-    await fetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/yarn_images/yarn_colors/Cashmere_klassik/image_color/${colorFile.name}`, {
+    await fetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/yarn_images/yarn_colors/Cashmere_klassik/image_color/${imageColor.name}`, {
       method: "POST",
       headers: {
         apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
         Authorization: `Bearer ${process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY}`,
-        "Content-Type": colorFile.type,
+        "Content-Type": imageColor.type,
       },
-      body: colorFile,
+      body: imageColor,
     });
 
     // Post data til API'et
@@ -75,8 +72,8 @@ const UploadColor = ({ setColorFormIsOpen }) => {
         publish: data.publish,
         expected_inventory: data.expected_inventory || null,
         expected_inventory_date: data.expected_inventory_date || null,
-        image_full: `https://aevgsntdoygowqbnpyil.supabase.co/storage/v1/object/public/yarn_images/yarn_colors/Cashmere_klassik/image_full/${fullFile.name}`,
-        image_color: `https://aevgsntdoygowqbnpyil.supabase.co/storage/v1/object/public/yarn_images/yarn_colors/Cashmere_klassik/image_color/${colorFile.name}`,
+        image_full: `https://aevgsntdoygowqbnpyil.supabase.co/storage/v1/object/public/yarn_images/yarn_colors/Cashmere_klassik/image_full/${imageFull.name}`,
+        image_color: `https://aevgsntdoygowqbnpyil.supabase.co/storage/v1/object/public/yarn_images/yarn_colors/Cashmere_klassik/image_color/${imageColor.name}`,
       }),
     });
 
