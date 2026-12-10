@@ -41,3 +41,10 @@ button {
 .primaryBackground {
   background-color: var(--color-card-bg);
 }
+
+/************* input **************/
+
+.form_input input {
+  border: 1px solid rgb(0 0 0 / 50%);
+  border-radius: 6px;
+}
