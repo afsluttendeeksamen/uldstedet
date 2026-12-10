@@ -4,6 +4,8 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { RiImageAddLine } from "react-icons/ri";
 import { useState } from "react";
+import Image from "next/image";
+import { IoCloseOutline } from "react-icons/io5";
 
 const uploadFormSchema = z.object({
   color: z.string().min(1, "Navn er pålrævet"),
@@ -16,6 +18,11 @@ const uploadFormSchema = z.object({
 });
 
 const UploadColor = ({ setColorFormIsOpen }) => {
+  const [imageFull, setImageFull] = useState(null);
+  const [imageColor, setImageColor] = useState(null);
+
+  console.log("imageFull:", imageFull);
+
   const {
     register,
     handleSubmit,
@@ -29,28 +36,25 @@ const UploadColor = ({ setColorFormIsOpen }) => {
   const onSubmit = async (data) => {
     await new Promise((resolve) => setTimeout(resolve, 1000));
 
-    const fullFile = data.image_full?.[0];
-    const colorFile = data.image_color?.[0];
-
     // Uploader image_full billde til supabase storage
-    const response = await fetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/yarn_images/yarn_colors/Cashmere_klassik/image_full/${fullFile.name}`, {
+    const response = await fetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/yarn_images/yarn_colors/Cashmere_klassik/image_full/${imageFull.name}`, {
       method: "POST",
       headers: {
         apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
-        "Content-Type": fullFile.type,
+        "Content-Type": imageFull.type,
       },
-      body: fullFile,
+      body: imageFull,
     });
 
     // Uploader image_color billede til supabase storage
-    await fetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/yarn_images/yarn_colors/Cashmere_klassik/image_color/${colorFile.name}`, {
+    await fetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/yarn_images/yarn_colors/Cashmere_klassik/image_color/${imageColor.name}`, {
       method: "POST",
       headers: {
         apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
         Authorization: `Bearer ${process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY}`,
-        "Content-Type": colorFile.type,
+        "Content-Type": imageColor.type,
       },
-      body: colorFile,
+      body: imageColor,
     });
 
     // Post data til API'et
@@ -61,16 +65,15 @@ const UploadColor = ({ setColorFormIsOpen }) => {
         apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
       },
       body: JSON.stringify({
-        created_at: "2026-11-30 11:40:55",
         name: data.color,
         number: data.number,
         inventory: data.inventory,
         status: true,
-        publish: "2026-11-30 11:40:55",
+        publish: data.publish,
         expected_inventory: data.expected_inventory || null,
         expected_inventory_date: data.expected_inventory_date || null,
-        image_full: `https://aevgsntdoygowqbnpyil.supabase.co/storage/v1/object/public/yarn_images/yarn_colors/Cashmere_klassik/image_full/${fullFile.name}`,
-        image_color: `https://aevgsntdoygowqbnpyil.supabase.co/storage/v1/object/public/yarn_images/yarn_colors/Cashmere_klassik/image_color/${colorFile.name}`,
+        image_full: `https://aevgsntdoygowqbnpyil.supabase.co/storage/v1/object/public/yarn_images/yarn_colors/Cashmere_klassik/image_full/${imageFull.name}`,
+        image_color: `https://aevgsntdoygowqbnpyil.supabase.co/storage/v1/object/public/yarn_images/yarn_colors/Cashmere_klassik/image_color/${imageColor.name}`,
       }),
     });
 
@@ -83,35 +86,62 @@ const UploadColor = ({ setColorFormIsOpen }) => {
   };
 
   return (
-    <section>
+    <section className="bg-white shadow-md shadow-black/50  p-8 w-[80%] z-10 form_input">
       <h1>Upload farve</h1>
       <form onSubmit={handleSubmit(onSubmit)}>
         <input {...register("color")} placeholder="Farvenavn" type="text" name="color" />
         <input {...register("number")} placeholder="Farvekode" type="number" name="number" />
         <input {...register("inventory")} placeholder="Lager" type="number" name="inventory" />
         <input {...register("status")} placeholder="Status" type="number" name="status" />
-        <input {...register("publish")} placeholder="Publish" type="number" name="publish" />
+        <input {...register("publish")} placeholder="Publish" type="date" name="publish" />
         <input {...register("expected_inventory")} placeholder="Forventet lager" type="number" name="expected_inventory" />
-        <input {...register("expected_inventory_date")} placeholder="Forventet leveringsdato" type="number" name="expected_inventory_date" />
-
-        <div className="bg-[var(--color-card-bg)] p-4 w-fit text-center">
+        <input {...register("expected_inventory_date")} placeholder="Forventet leveringsdato" type="date" name="expected_inventory_date" />
+        <h3>Produktbillede</h3>
+        <div className="bg-[var(--color-card-bg)] p-4 w-[80%] text-center cursor-pointer hover:shadow-md hover:shadow-black/50">
           <label htmlFor="image_full">
-            <RiImageAddLine className="w-10 h-10 mx-auto" />
-            Vælg billede
+            {imageFull ? (
+              <>
+                <div className="relative">
+                  <Image src={URL.createObjectURL(imageFull)} alt="Preview" className="w-20 h-20 object-cover mx-auto" width={40} height={40} />
+                  <button className="w-5 h-5 mx-auto absolute top-0 right-0 z-10 cursor-pointer" onClick={() => setImageFull(null)}>
+                    <IoCloseOutline />
+                  </button>
+                </div>
+                {imageFull.name}
+              </>
+            ) : (
+              <>
+                <div className="cursor-pointer">
+                  <RiImageAddLine className="w-20 h-20 mx-auto" /> Vælg billede
+                </div>
+              </>
+            )}
           </label>
         </div>
-
-        <input {...register("image_full")} type="file" accept="image/*" name="image_full" id="image_full" hidden />
-
-        <div className="bg-[var(--color-card-bg)] p-4 w-fit text-center">
+        <input {...register("image_full", { onChange: (e) => setImageFull(e.target.files[0]) })} type="file" accept="image/*" id="image_full" hidden />
+        <h3>Farvebillede</h3>
+        <div className="bg-[var(--color-card-bg)] p-4 w-[80%] text-center cursor-pointer hover:shadow-md hover:shadow-black/50">
           <label htmlFor="image_color">
-            <RiImageAddLine className="w-10 h-10 mx-auto" />
-            Vælg billede
+            {imageColor ? (
+              <>
+                <div className="relative">
+                  <Image src={URL.createObjectURL(imageColor)} alt="Preview" className="w-20 h-20 object-cover mx-auto" width={40} height={40} />
+                  <button className="w-5 h-5 mx-auto absolute top-0 right-0 z-10 cursor-pointer" onClick={() => setImageColor(null)}>
+                    <IoCloseOutline />
+                  </button>
+                </div>
+                {imageColor.name}
+              </>
+            ) : (
+              <>
+                <div className="cursor-pointer">
+                  <RiImageAddLine className="w-20 h-20 mx-auto" /> Vælg billede
+                </div>
+              </>
+            )}
           </label>
         </div>
-
-        <input {...register("image_color")} type="file" accept="image/*" name="image_color" id="image_color" hidden />
-
+        <input {...register("image_color", { onChange: (e) => setImageColor(e.target.files[0]) })} type="file" accept="image/*" name="image_color" id="image_color" hidden />
         <button type="submit" disabled={isSubmitting}>
           {isSubmitting ? "Uploader..." : "Upload farve"}
         </button>

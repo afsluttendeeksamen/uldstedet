@@ -45,7 +45,6 @@ const UploadForm = () => {
         apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
       },
       body: JSON.stringify({
-        created_at: "2026-11-30 17:56:59.019597+00",
         name: data.name,
         brand: data.brand,
         material: data.material,
@@ -91,7 +90,11 @@ const UploadForm = () => {
         )}
       </form>
       <Link href="/BackendHome">Gå tilbage til produktlisten</Link>
-      {colorFormIsOpen && <UploadColor setColorFormIsOpen={setColorFormIsOpen} />}
+      {colorFormIsOpen && (
+        <div className="absolute inset-0 flex justify-center items-center">
+          <UploadColor setColorFormIsOpen={setColorFormIsOpen} />
+        </div>
+      )}
     </section>
   );
 };
