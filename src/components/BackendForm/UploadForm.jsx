@@ -7,6 +7,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState, useEffect } from "react";
+import ProductColorsCard from "../ProductSiteDetail/ProductColorsCard";
 
 // Zod skema til live valideringen
 const uploadFormSchema = z.object({
@@ -27,6 +28,17 @@ const UploadForm = () => {
   const searchParams = useSearchParams();
 
   const id = searchParams.get("id");
+
+  const [uploadedColors, setUploadedColors] = useState([]);
+
+ useEffect(() => {
+  const colors = JSON.parse(
+    localStorage.getItem("uploadColors") || "[]"
+  );
+
+  setUploadedColors(colors);
+}, []);
+  console.log("FARVER", uploadedColors[1])
 
   // Hvis der er et id i URL køres funktionen fetchYarn
   useEffect(() => {
@@ -56,6 +68,8 @@ const UploadForm = () => {
       description: yarn[0].description,
     });
   };
+
+
 
   const {
     register,
@@ -111,6 +125,10 @@ const UploadForm = () => {
         <input {...register("washing_instructions")} placeholder="Vask" type="text" name="washing_instructions" />
         {errors.washing_instructions && <p>{errors.washing_instructions.message}</p>}
         <button onClick={() => setColorFormIsOpen(true)}>Tilføj farve</button>
+        {uploadedColors.map((color, i) => (
+        <ProductColorsCard key={i}  product_color_image_alt={`${color.number} ${color.name}`} product_color_number={color.number} />
+      ))}
+
         <input {...register("price")} placeholder="Pris" type="number" name="price" />
         {errors.price && <p>{errors.price.message}</p>}
         <input {...register("description")} placeholder="Beskrivelse" type="text" name="description" />

@@ -46,6 +46,20 @@ const UploadColor = ({ setColorFormIsOpen }) => {
   const onSubmit = async (data) => {
     await new Promise((resolve) => setTimeout(resolve, 1000));
 
+    console.log("Gemmer i localStorage", data);
+
+    // Hent alle farver
+const colors = JSON.parse(localStorage.getItem("uploadColors") || "[]");
+
+// Tilføj ny farve
+colors.push(data);
+
+// Gem alle farver igen
+localStorage.setItem("uploadColors", JSON.stringify(colors));
+
+    console.log("FARVE",colors);
+
+
     // Uploader image_full billde til supabase storage
     const response = await fetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/yarn_images/yarn_colors/Cashmere_klassik/image_full/${imageFull.name}`, {
       method: "POST",
