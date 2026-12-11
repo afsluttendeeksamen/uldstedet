@@ -10,15 +10,15 @@ import { useState, useEffect } from "react";
 
 // Zod skema til live valideringen
 const uploadFormSchema = z.object({
-  name: z.string().min(1, "Navn er pålrævet"),
-  brand: z.string().min(1, "Mærke er pålrævet"),
-  price: z.string().min(1, "Pris er pålrævet"),
-  material: z.string().min(1, "Materiale er pålrævet"),
-  gauge: z.string().min(1, "Strikkefasthed er pålrævet"),
-  recommended_needles: z.string().min(1, "Anbefaldet pinde er pålrævet"),
-  meter: z.string().min(1, "Løbelængde er pålrævet"),
-  washing_instructions: z.string().min(1, "Vask er pålrævet"),
-  description: z.string().min(1, "Beskrivelse er pålrævet"),
+  name: z.string().min(1, "Navn er påkrævet"),
+  brand: z.string().min(1, "Mærke er påkrævet"),
+  price: z.string().min(1, "Pris er påkrævet"),
+  material: z.string().min(1, "Materiale er påkrævet"),
+  gauge: z.string().min(1, "Strikkefasthed er påkrævet"),
+  recommended_needles: z.string().min(1, "Anbefaldet pinde er påkrævet"),
+  meter: z.string().min(1, "Løbelængde er påkrævet"),
+  washing_instructions: z.string().min(1, "Vask er påkrævet"),
+  description: z.string().min(1, "Beskrivelse er påkrævet"),
 });
 
 const UploadForm = () => {
@@ -61,7 +61,7 @@ const UploadForm = () => {
     register,
     handleSubmit,
     reset,
-    formState: { isSubmitting, isSubmitSuccessful },
+    formState: { isSubmitting, isSubmitSuccessful, errors },
   } = useForm({
     resolver: zodResolver(uploadFormSchema),
     mode: "onChange",
@@ -98,16 +98,24 @@ const UploadForm = () => {
       <Image />
       <form onSubmit={handleSubmit(onSubmit)}>
         <input {...register("name")} placeholder="Garnnavn" type="text" />
+        {errors.name && <p>{errors.name.message}</p>}
         <input {...register("brand")} placeholder="Garnmærke" type="text" name="brand" />
+        {errors.brand && <p>{errors.brand.message}</p>}
         <input {...register("material")} placeholder="Materiale" type="text" name="material" />
+        {errors.material && <p>{errors.material.message}</p>}
         <input {...register("gauge")} placeholder="Strikkefasthed" type="text" name="gauge" />
+        {errors.gauge && <p>{errors.gauge.message}</p>}
         <input {...register("recommended_needles")} placeholder="Anbefaldet pinde" type="text" name="recommended_needles" />
+        {errors.recommended_needles && <p>{errors.recommended_needles.message}</p>}
         <input {...register("meter")} placeholder="Løbelængde" type="text" name="meter" />
         <input {...register("washing_instructions")} placeholder="Vask" type="text" name="washing_instructions" />
-
+        {errors.washing_instructions && <p>{errors.washing_instructions.message}</p>}
         <button onClick={() => setColorFormIsOpen(true)}>Tilføj farve</button>
         <input {...register("price")} placeholder="Pris" type="number" name="price" />
+        {errors.price && <p>{errors.price.message}</p>}
         <input {...register("description")} placeholder="Beskrivelse" type="text" name="description" />
+        {errors.description && <p>{errors.description.message}</p>}
+
         <button disabled={isSubmitting} type="submit">
           {isSubmitting ? "Uploader..." : "Upload produkt"}
         </button>
