@@ -33,7 +33,7 @@ const Menu = () => {
 
       {/* Mobil: Burgermenu */}
       {open && (
-        <div className="fixed inset-0 z-50 flex flex-col bg-[#fff9ef] md:hidden">
+        <div className="fixed inset-0 z-50 flex flex-col bg-[var(--color-card-bg)] md:hidden">
 
           {/* Logo og luk-knap */}
           <div className="relative flex justify-center items-center py-6">
@@ -50,17 +50,17 @@ const Menu = () => {
           {/* Menupunkter */}
           <nav className="flex flex-1 items-center justify-center">
             <ul className="flex flex-col items-center gap-8 text-2xl">
-              <li><Link href="/ProductSite" onClick={() => setOpen(false)} className="hover:text-[#053aa9]">Garn</Link></li>
-              <li><Link href="/" onClick={() => setOpen(false)} className="hover:text-[#053aa9]">Strikketilbehør</Link></li>
-              <li><Link href="/" onClick={() => setOpen(false)} className="hover:text-[#053aa9]">Bøger</Link></li>
-              <li><Link href="/" onClick={() => setOpen(false)} className="hover:text-[#053aa9]">Opskrifter og kits</Link></li>
-              <li><Link href="/" onClick={() => setOpen(false)} className="hover:text-[#053aa9]">Gavekort</Link></li>
-              <li><Link href="/" onClick={() => setOpen(false)} className="hover:text-[#053aa9]">Om os</Link></li>
+              <li><Link href="/ProductSite" onClick={() => setOpen(false)}>Garn</Link></li>
+              <li><Link href="/" onClick={() => setOpen(false)}>Strikketilbehør</Link></li>
+              <li><Link href="/" onClick={() => setOpen(false)}>Bøger</Link></li>
+              <li><Link href="/" onClick={() => setOpen(false)}>Opskrifter og kits</Link></li>
+              <li><Link href="/" onClick={() => setOpen(false)}>Gavekort</Link></li>
+              <li><Link href="/" onClick={() => setOpen(false)}>Om os</Link></li>
             </ul>
           </nav>
 
           {/* Bund */}
-          <div className="pb-10 text-center text-sm text-gray-500">
+          <div className="pb-10 text-center text-sm">
             Garn, inspiration og kreativitet
           </div>
 
