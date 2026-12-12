@@ -13,21 +13,11 @@ const uploadFormSchema = z.object({
   inventory: z.string().min(1, "Lager er påkrævet"),
   status: z.string().min(1, "Status er påkrævet"),
   publish: z.string().min(1, "Publish er påkrævet"),
-  image_full: z
-  .any()
-  .refine(
-    (files) => files?.length > 0,
-    "Billede er påkrævet"
-  ),
-  image_color: z
-  .any()
-  .refine(
-    (files) => files?.length > 0,
-    "Billede er påkrævet"
-  )
+  image_full: z.any().refine((files) => files?.length > 0, "Billede er påkrævet"),
+  image_color: z.any().refine((files) => files?.length > 0, "Billede er påkrævet"),
 });
 
-const UploadColor = ({ setColorFormIsOpen }) => {
+const UploadColor = ({ setColorFormIsOpen, setUploadedColors }) => {
   const [imageFull, setImageFull] = useState(null);
   const [imageColor, setImageColor] = useState(null);
 
@@ -46,19 +36,13 @@ const UploadColor = ({ setColorFormIsOpen }) => {
   const onSubmit = async (data) => {
     await new Promise((resolve) => setTimeout(resolve, 1000));
 
-    console.log("Gemmer i localStorage", data);
-
-    // Hent alle farver
-const colors = JSON.parse(localStorage.getItem("uploadColors") || "[]");
-
-// Tilføj ny farve
-colors.push(data);
-
-// Gem alle farver igen
-localStorage.setItem("uploadColors", JSON.stringify(colors));
-
-    console.log("FARVE",colors);
-
+    const newColor = {
+      ...data,
+      image_full: imageFull,
+      image_color: imageColor,
+      image_color_preview: URL.createObjectURL(imageColor),
+    };
+    setUploadedColors((previousColors) => [...previousColors, newColor]);
 
     // Uploader image_full billde til supabase storage
     const response = await fetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/yarn_images/yarn_colors/Cashmere_klassik/image_full/${imageFull.name}`, {
@@ -113,11 +97,8 @@ localStorage.setItem("uploadColors", JSON.stringify(colors));
     <section className="bg-white shadow-md shadow-black/50  p-8 w-[80%] z-10 form_input">
       <h1>Upload farve</h1>
       <form onSubmit={handleSubmit(onSubmit)}>
-
-
-
-        <input {...register("color")} placeholder="Farvenavn" type="text" name="color"/>
-         {errors.color && <p className="error-text">{errors.color.message}</p>} 
+        <input {...register("color")} placeholder="Farvenavn" type="text" name="color" />
+        {errors.color && <p className="error-text">{errors.color.message}</p>}
         <input {...register("number")} placeholder="Farvekode" type="number" name="number" />
         {errors.number && <p className="error-text">{errors.number.message}</p>}
         <input {...register("inventory")} placeholder="Lager" type="number" name="inventory" />
@@ -135,7 +116,13 @@ localStorage.setItem("uploadColors", JSON.stringify(colors));
               <>
                 <div className="relative">
                   <Image src={URL.createObjectURL(imageFull)} alt="Preview" className="w-20 h-20 object-cover mx-auto" width={40} height={40} />
-                  <button className="w-5 h-5 mx-auto absolute top-0 right-0 z-10 cursor-pointer" type="button" onClick={() => {setImageFull(null)}}>
+                  <button
+                    className="w-5 h-5 mx-auto absolute top-0 right-0 z-10 cursor-pointer"
+                    type="button"
+                    onClick={() => {
+                      setImageFull(null);
+                    }}
+                  >
                     <IoCloseOutline />
                   </button>
                 </div>
@@ -145,22 +132,24 @@ localStorage.setItem("uploadColors", JSON.stringify(colors));
               <>
                 <div className="cursor-pointer">
                   <RiImageAddLine className="w-20 h-20 mx-auto" /> Vælg billede
-                 
                 </div>
               </>
             )}
           </label>
         </div>
-  <input
-  {...register("image_full", {onChange: (e) => {setImageFull(e.target.files[0]);},
-  })}
-  type="file"
-  accept="image/*"
-  id="image_full"
-  name="image_full"
-  hidden
-/>
-         {errors.image_full && <p>{errors.image_full.message}</p>}
+        <input
+          {...register("image_full", {
+            onChange: (e) => {
+              setImageFull(e.target.files[0]);
+            },
+          })}
+          type="file"
+          accept="image/*"
+          id="image_full"
+          name="image_full"
+          hidden
+        />
+        {errors.image_full && <p>{errors.image_full.message}</p>}
 
         <h3>Farvebillede</h3>
         <div className="bg-[var(--color-card-bg)] p-4 w-[80%] text-center cursor-pointer hover:shadow-md hover:shadow-black/50">

@@ -31,15 +31,6 @@ const UploadForm = () => {
 
   const [uploadedColors, setUploadedColors] = useState([]);
 
- useEffect(() => {
-  const colors = JSON.parse(
-    localStorage.getItem("uploadColors") || "[]"
-  );
-
-  setUploadedColors(colors);
-}, []);
-  console.log("FARVER", uploadedColors[1])
-
   // Hvis der er et id i URL køres funktionen fetchYarn
   useEffect(() => {
     if (id) {
@@ -69,8 +60,6 @@ const UploadForm = () => {
     });
   };
 
-
-
   const {
     register,
     handleSubmit,
@@ -84,6 +73,7 @@ const UploadForm = () => {
   //Post til API'et
   const onSubmit = async (data) => {
     await new Promise((resolve) => setTimeout(resolve, 1000));
+
     await fetch("https://aevgsntdoygowqbnpyil.supabase.co/rest/v1/yarn", {
       method: "POST",
       headers: {
@@ -126,8 +116,8 @@ const UploadForm = () => {
         {errors.washing_instructions && <p>{errors.washing_instructions.message}</p>}
         <button onClick={() => setColorFormIsOpen(true)}>Tilføj farve</button>
         {uploadedColors.map((color, i) => (
-        <ProductColorsCard key={i}  product_color_image_alt={`${color.number} ${color.name}`} product_color_number={color.number} />
-      ))}
+          <ProductColorsCard key={i} product_color_image_alt={`${color.number} ${color.name}`} product_color_number={color.number} product_color_image={color.image_color_preview} />
+        ))}
 
         <input {...register("price")} placeholder="Pris" type="number" name="price" />
         {errors.price && <p>{errors.price.message}</p>}
@@ -150,7 +140,7 @@ const UploadForm = () => {
       <Link href="/BackendHome">Gå tilbage til produktlisten</Link>
       {colorFormIsOpen && (
         <div className="absolute inset-0 flex justify-center items-center">
-          <UploadColor setColorFormIsOpen={setColorFormIsOpen} />
+          <UploadColor setColorFormIsOpen={setColorFormIsOpen} setUploadedColors={setUploadedColors} />
         </div>
       )}
     </section>
