@@ -8,6 +8,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState, useEffect } from "react";
 import ProductColorsCard from "../ProductSiteDetail/ProductColorsCard";
+import ImageUpload from "./ImageUpload";
 
 // Zod skema til live valideringen
 const uploadFormSchema = z.object({
@@ -20,16 +21,21 @@ const uploadFormSchema = z.object({
   meter: z.string().min(1, "Løbelængde er påkrævet"),
   washing_instructions: z.string().min(1, "Vask er påkrævet"),
   description: z.string().min(1, "Beskrivelse er påkrævet"),
+  product_image: z.any().refine((files) => files?.length > 0, "Billede er påkrævet"),
 });
 
 const UploadForm = () => {
+  // States
   const [colorFormIsOpen, setColorFormIsOpen] = useState(false);
+  const [uploadedColors, setUploadedColors] = useState([]);
+  const [productImage, setProductImage] = useState(null);
+
+  // Indbyggede Next.js funktioner
   const router = useRouter();
   const searchParams = useSearchParams();
 
+  // Henter URL parameter
   const id = searchParams.get("id");
-
-  const [uploadedColors, setUploadedColors] = useState([]);
 
   // Hvis der er et id i URL køres funktionen fetchYarn
   useEffect(() => {
@@ -99,7 +105,7 @@ const UploadForm = () => {
   return (
     <section>
       <h1>Udfyld formular</h1>
-      <Image />
+      <ImageUpload stateFunction={setProductImage} register={register} error={errors.product_image} error_message={errors.product_image?.message} stateVariable={productImage} htmlFor="product_image" id="product_image" />
       <form onSubmit={handleSubmit(onSubmit)}>
         <input {...register("name")} placeholder="Garnnavn" type="text" />
         {errors.name && <p>{errors.name.message}</p>}

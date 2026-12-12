@@ -19,8 +19,6 @@ const UploadColor = ({ setColorFormIsOpen, setUploadedColors }) => {
   const [imageFull, setImageFull] = useState(null);
   const [imageColor, setImageColor] = useState(null);
 
-  console.log("imageFull:", imageFull);
-
   const {
     register,
     handleSubmit,
@@ -109,9 +107,9 @@ const UploadColor = ({ setColorFormIsOpen, setUploadedColors }) => {
         <input {...register("expected_inventory_date")} placeholder="Forventet leveringsdato" type="date" name="expected_inventory_date" />
 
         <h3>Produktbillede</h3>
-        <ImageUpload setImageFull={setImageFull} register={register} error={errors.image_full} error_message={errors.image_full?.message} imageFull={imageFull} htmlFor="image_full" id="image_full" />
+        <ImageUpload stateFunction={setImageFull} register={register} error={errors.image_full} error_message={errors.image_full?.message} stateVariable={imageFull} htmlFor="image_full" id="image_full" />
         <h3>Farvebillede</h3>
-        <ImageUpload setImageFull={setImageColor} register={register} error={errors.image_color} error_message={errors.image_color?.message} imageFull={imageColor} htmlFor="image_color" id="image_color" />
+        <ImageUpload stateFunction={setImageColor} register={register} error={errors.image_color} error_message={errors.image_color?.message} stateVariable={imageColor} htmlFor="image_color" id="image_color" />
 
         <button type="submit" disabled={isSubmitting}>
           {isSubmitting ? "Uploader..." : "Upload farve"}

@@ -3,27 +3,27 @@ import { RiImageAddLine } from "react-icons/ri";
 import Image from "next/image";
 import { IoCloseOutline } from "react-icons/io5";
 
-const ImageUpload = ({ register, setImageFull, error, error_message, imageFull, htmlFor, id }) => {
+const ImageUpload = ({ register, stateFunction, error, error_message, stateVariable, htmlFor, id }) => {
   return (
     <section>
       <div className="bg-[var(--color-card-bg)] p-4 w-[80%] text-center cursor-pointer hover:shadow-md hover:shadow-black/50">
         <label htmlFor={htmlFor}>
-          {imageFull ? (
+          {stateVariable ? (
             <>
               <div className="relative">
-                <Image src={URL.createObjectURL(imageFull)} alt="Preview" className="w-20 h-20 object-cover mx-auto" width={40} height={40} />
+                <Image src={URL.createObjectURL(stateVariable)} alt="Preview" className="w-20 h-20 object-cover mx-auto" width={40} height={40} />
                 <button
                   className="w-5 h-5 mx-auto absolute top-0 right-0 z-10 cursor-pointer"
                   type="button"
                   onClick={() => {
-                    setImageFull(null);
+                    stateFunction(null);
                   }}
                 >
                   {" "}
                   <IoCloseOutline />{" "}
                 </button>
               </div>
-              {imageFull.name}
+              {stateVariable.name}
             </>
           ) : (
             <>
@@ -37,7 +37,7 @@ const ImageUpload = ({ register, setImageFull, error, error_message, imageFull, 
       <input
         {...register(id, {
           onChange: (e) => {
-            setImageFull(e.target.files[0]);
+            stateFunction(e.target.files[0]);
           },
         })}
         type="file"
