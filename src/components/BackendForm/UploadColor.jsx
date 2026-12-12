@@ -2,10 +2,8 @@
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { RiImageAddLine } from "react-icons/ri";
 import { useState } from "react";
-import Image from "next/image";
-import { IoCloseOutline } from "react-icons/io5";
+import ImageUpload from "./ImageUpload";
 
 const uploadFormSchema = z.object({
   color: z.string().min(1, "Navn er påkrævet"),
@@ -109,72 +107,12 @@ const UploadColor = ({ setColorFormIsOpen, setUploadedColors }) => {
         {errors.publish && <p className="error-text">{errors.publish.message}</p>}
         <input {...register("expected_inventory")} placeholder="Forventet lager" type="number" name="expected_inventory" />
         <input {...register("expected_inventory_date")} placeholder="Forventet leveringsdato" type="date" name="expected_inventory_date" />
-        <h3>Produktbillede</h3>
-        <div className="bg-[var(--color-card-bg)] p-4 w-[80%] text-center cursor-pointer hover:shadow-md hover:shadow-black/50">
-          <label htmlFor="image_full">
-            {imageFull ? (
-              <>
-                <div className="relative">
-                  <Image src={URL.createObjectURL(imageFull)} alt="Preview" className="w-20 h-20 object-cover mx-auto" width={40} height={40} />
-                  <button
-                    className="w-5 h-5 mx-auto absolute top-0 right-0 z-10 cursor-pointer"
-                    type="button"
-                    onClick={() => {
-                      setImageFull(null);
-                    }}
-                  >
-                    <IoCloseOutline />
-                  </button>
-                </div>
-                {imageFull.name}
-              </>
-            ) : (
-              <>
-                <div className="cursor-pointer">
-                  <RiImageAddLine className="w-20 h-20 mx-auto" /> Vælg billede
-                </div>
-              </>
-            )}
-          </label>
-        </div>
-        <input
-          {...register("image_full", {
-            onChange: (e) => {
-              setImageFull(e.target.files[0]);
-            },
-          })}
-          type="file"
-          accept="image/*"
-          id="image_full"
-          name="image_full"
-          hidden
-        />
-        {errors.image_full && <p>{errors.image_full.message}</p>}
 
+        <h3>Produktbillede</h3>
+        <ImageUpload setImageFull={setImageFull} register={register} error={errors.image_full} error_message={errors.image_full?.message} imageFull={imageFull} htmlFor="image_full" id="image_full" />
         <h3>Farvebillede</h3>
-        <div className="bg-[var(--color-card-bg)] p-4 w-[80%] text-center cursor-pointer hover:shadow-md hover:shadow-black/50">
-          <label htmlFor="image_color">
-            {imageColor ? (
-              <>
-                <div className="relative">
-                  <Image src={URL.createObjectURL(imageColor)} alt="Preview" className="w-20 h-20 object-cover mx-auto" width={40} height={40} />
-                  <button className="w-5 h-5 mx-auto absolute top-0 right-0 z-10 cursor-pointer" onClick={() => setImageColor(null)}>
-                    <IoCloseOutline />
-                  </button>
-                </div>
-                {imageColor.name}
-              </>
-            ) : (
-              <>
-                <div className="cursor-pointer">
-                  <RiImageAddLine className="w-20 h-20 mx-auto" /> Vælg billede
-                </div>
-              </>
-            )}
-          </label>
-        </div>
-        <input {...register("image_color", { onChange: (e) => setImageColor(e.target.files[0]) })} type="file" accept="image/*" name="image_color" id="image_color" hidden />
-        {errors.image_color && <p>{errors.image_color.message}</p>}
+        <ImageUpload setImageFull={setImageColor} register={register} error={errors.image_color} error_message={errors.image_color?.message} imageFull={imageColor} htmlFor="image_color" id="image_color" />
+
         <button type="submit" disabled={isSubmitting}>
           {isSubmitting ? "Uploader..." : "Upload farve"}
         </button>
