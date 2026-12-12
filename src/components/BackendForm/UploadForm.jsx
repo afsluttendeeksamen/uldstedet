@@ -8,6 +8,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState, useEffect } from "react";
 import ProductColorsCard from "../ProductSiteDetail/ProductColorsCard";
+import ImageUpload from "./ImageUpload";
 
 // Zod skema til live valideringen
 const uploadFormSchema = z.object({
@@ -20,25 +21,21 @@ const uploadFormSchema = z.object({
   meter: z.string().min(1, "Løbelængde er påkrævet"),
   washing_instructions: z.string().min(1, "Vask er påkrævet"),
   description: z.string().min(1, "Beskrivelse er påkrævet"),
+  product_image: z.any().refine((files) => files?.length > 0, "Billede er påkrævet"),
 });
 
 const UploadForm = () => {
+  // States
   const [colorFormIsOpen, setColorFormIsOpen] = useState(false);
+  const [uploadedColors, setUploadedColors] = useState([]);
+  const [productImage, setProductImage] = useState(null);
+
+  // Indbyggede Next.js funktioner
   const router = useRouter();
   const searchParams = useSearchParams();
 
+  // Henter URL parameter
   const id = searchParams.get("id");
-
-  const [uploadedColors, setUploadedColors] = useState([]);
-
- useEffect(() => {
-  const colors = JSON.parse(
-    localStorage.getItem("uploadColors") || "[]"
-  );
-
-  setUploadedColors(colors);
-}, []);
-  console.log("FARVER", uploadedColors[1])
 
   // Hvis der er et id i URL køres funktionen fetchYarn
   useEffect(() => {
@@ -69,8 +66,6 @@ const UploadForm = () => {
     });
   };
 
-
-
   const {
     register,
     handleSubmit,
@@ -84,6 +79,22 @@ const UploadForm = () => {
   //Post til API'et
   const onSubmit = async (data) => {
     await new Promise((resolve) => setTimeout(resolve, 1000));
+
+    console.log("Data:", data);
+    console.log("FILNAVN:", productImage.name);
+
+    // Uploader image_color billede til supabase storage
+    await fetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/yarn_images/${productImage.name}`, {
+      method: "POST",
+      headers: {
+        apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+        Authorization: `Bearer ${process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY}`,
+        "Content-Type": productImage.type,
+      },
+      body: productImage,
+    });
+
+    // uploader produkt til supabase Yarn
     await fetch("https://aevgsntdoygowqbnpyil.supabase.co/rest/v1/yarn", {
       method: "POST",
       headers: {
@@ -91,6 +102,7 @@ const UploadForm = () => {
         apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
       },
       body: JSON.stringify({
+        created_at: "2026-11-30 17:56:59.019597+00",
         name: data.name,
         brand: data.brand,
         material: data.material,
@@ -100,7 +112,7 @@ const UploadForm = () => {
         washing_instructions: data.washing_instructions,
         price: data.price,
         description: data.description,
-        image_url: "https://aevgsntdoygowqbnpyil.supabase.co/storage/v1/object/public/yarn_images/yarn_colors/Cashmere_klassik/image_full/Cashmere_klassik_185.png",
+        image_url: `https://aevgsntdoygowqbnpyil.supabase.co/storage/v1/object/public/yarn_images/${productImage.name}`,
         key: "cashmereKlassik",
       }),
     });
@@ -109,8 +121,9 @@ const UploadForm = () => {
   return (
     <section>
       <h1>Udfyld formular</h1>
-      <Image />
+
       <form onSubmit={handleSubmit(onSubmit)}>
+        <ImageUpload stateFunction={setProductImage} register={register} error={errors.product_image} error_message={errors.product_image?.message} stateVariable={productImage} htmlFor="product_image" id="product_image" />
         <input {...register("name")} placeholder="Garnnavn" type="text" />
         {errors.name && <p>{errors.name.message}</p>}
         <input {...register("brand")} placeholder="Garnmærke" type="text" name="brand" />
@@ -126,8 +139,8 @@ const UploadForm = () => {
         {errors.washing_instructions && <p>{errors.washing_instructions.message}</p>}
         <button onClick={() => setColorFormIsOpen(true)}>Tilføj farve</button>
         {uploadedColors.map((color, i) => (
-        <ProductColorsCard key={i}  product_color_image_alt={`${color.number} ${color.name}`} product_color_number={color.number} />
-      ))}
+          <ProductColorsCard key={i} product_color_image_alt={`${color.number} ${color.name}`} product_color_number={color.number} product_color_image={color.image_color_preview} />
+        ))}
 
         <input {...register("price")} placeholder="Pris" type="number" name="price" />
         {errors.price && <p>{errors.price.message}</p>}
@@ -150,7 +163,7 @@ const UploadForm = () => {
       <Link href="/BackendHome">Gå tilbage til produktlisten</Link>
       {colorFormIsOpen && (
         <div className="absolute inset-0 flex justify-center items-center">
-          <UploadColor setColorFormIsOpen={setColorFormIsOpen} />
+          <UploadColor setColorFormIsOpen={setColorFormIsOpen} setUploadedColors={setUploadedColors} />
         </div>
       )}
     </section>
