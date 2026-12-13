@@ -115,6 +115,7 @@ const UploadForm = () => {
       headers: {
         "Content-Type": "application/json",
         apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+        Prefer: "return=representation",
       },
       body: JSON.stringify({
         created_at: "2026-11-30 17:56:59.019597+00",
@@ -130,6 +131,25 @@ const UploadForm = () => {
         image_url: `https://aevgsntdoygowqbnpyil.supabase.co/storage/v1/object/public/yarn_images/${productImage.name}`,
         key: "cashmereKlassik",
       }),
+    });
+
+    const colorsToUpload = uploadedColors.map((color) => ({
+      yarn_id: yarnId,
+      name: color.name,
+      number: color.number,
+      inventory: color.inventory,
+      publish: color.publish,
+      image_full: `https://aevgsntdoygowqbnpyil.supabase.co/storage/v1/object/public/yarn_images/yarn_colors/Cashmere_klassik/image_full/${color.image_full}`,
+      image_color: `https://aevgsntdoygowqbnpyil.supabase.co/storage/v1/object/public/yarn_images/yarn_colors/Cashmere_klassik/image_color/${color.image_color}`,
+    }));
+
+    await fetch("https://aevgsntdoygowqbnpyil.supabase.co/rest/v1/colors", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+      },
+      body: JSON.stringify(colorsToUpload),
     });
   };
 
