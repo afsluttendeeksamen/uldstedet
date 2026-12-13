@@ -38,6 +38,17 @@ const UploadForm = () => {
   // Henter URL parameter
   const id = searchParams.get("id");
 
+  // React Hook form
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { isSubmitting, isSubmitSuccessful, errors },
+  } = useForm({
+    resolver: zodResolver(uploadFormSchema),
+    mode: "onChange",
+  });
+
   // Hvis der er et id i URL køres funktionen fetchYarn
   useEffect(() => {
     if (id) {
@@ -55,6 +66,7 @@ const UploadForm = () => {
     });
     const yarn = await yarnresponse.json();
 
+    // Indsætter data for det givne produkt ind i inputsfelterne
     reset({
       name: yarn[0].name,
       brand: yarn[0].brand,
@@ -77,28 +89,13 @@ const UploadForm = () => {
 
     const color = await colorresponse.json();
     setColors(color);
-
-    console.log("Hej", color);
   };
 
-  const {
-    register,
-    handleSubmit,
-    reset,
-    formState: { isSubmitting, isSubmitSuccessful, errors },
-  } = useForm({
-    resolver: zodResolver(uploadFormSchema),
-    mode: "onChange",
-  });
-
-  //Post til API'et
+  // funktionen der køre når bruger har trykket på tilføj eller gem produkt
   const onSubmit = async (data) => {
     await new Promise((resolve) => setTimeout(resolve, 1000));
 
-    console.log("Data:", data);
-    console.log("FILNAVN:", productImage.name);
-
-    // Uploader image_color billede til supabase storage
+    // Uploader produkt billede til supabase storage
     await fetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/yarn_images/${productImage.name}`, {
       method: "POST",
       headers: {
@@ -110,7 +107,7 @@ const UploadForm = () => {
     });
 
     // uploader produkt til supabase Yarn
-    await fetch("https://aevgsntdoygowqbnpyil.supabase.co/rest/v1/yarn", {
+    const response = await fetch("https://aevgsntdoygowqbnpyil.supabase.co/rest/v1/yarn", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -133,6 +130,10 @@ const UploadForm = () => {
       }),
     });
 
+    const yarn = await response.json();
+    const yarnId = yarn[0].id;
+
+    // uploader farve til api
     const colorsToUpload = uploadedColors.map((color) => ({
       yarn_id: yarnId,
       name: color.name,
