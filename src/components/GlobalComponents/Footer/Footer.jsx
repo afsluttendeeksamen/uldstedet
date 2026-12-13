@@ -65,10 +65,10 @@ const Footer = () => {
             Lør: 10 - 16
           </p>
           <div className="flex gap-3">
-            <Link href="https://www.facebook.com/uldstedet?locale=da_DK">
+            <Link aria-label="Facebook" href="https://www.facebook.com/uldstedet?locale=da_DK">
               <FaFacebook className="h-10 w-10" />
             </Link>
-            <Link href="https://www.instagram.com/uldstedet/">
+            <Link aria-label="Instagram" href="https://www.instagram.com/uldstedet/">
               <FaSquareInstagram className="h-10 w-10" />
             </Link>
           </div>
