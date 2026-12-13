@@ -29,6 +29,7 @@ const UploadForm = () => {
   const [colorFormIsOpen, setColorFormIsOpen] = useState(false);
   const [uploadedColors, setUploadedColors] = useState([]);
   const [productImage, setProductImage] = useState(null);
+  const [colors, setColors] = useState([]);
 
   // Indbyggede Next.js funktioner
   const router = useRouter();
@@ -46,13 +47,14 @@ const UploadForm = () => {
 
   //Henter data om produktet, hvis man har trykket redigere, og der er et id i URL'en
   const fecthYarn = async () => {
-    const response = await fetch(`https://aevgsntdoygowqbnpyil.supabase.co/rest/v1/yarn?id=eq.${id}`, {
+    const yarnresponse = await fetch(`https://aevgsntdoygowqbnpyil.supabase.co/rest/v1/yarn?id=eq.${id}`, {
       headers: {
         apikey: process.env.NEXT_PUBLIC_API_KEY,
       },
       cache: "no-store",
     });
-    const yarn = await response.json();
+    const yarn = await yarnresponse.json();
+
     reset({
       name: yarn[0].name,
       brand: yarn[0].brand,
@@ -64,6 +66,19 @@ const UploadForm = () => {
       washing_instructions: yarn[0].washing_instructions,
       description: yarn[0].description,
     });
+
+    // Henter farver ned
+    const colorresponse = await fetch(`https://aevgsntdoygowqbnpyil.supabase.co/rest/v1/colors?yarn_id=eq.${id}`, {
+      headers: {
+        apikey: process.env.NEXT_PUBLIC_API_KEY,
+      },
+      cache: "no-store",
+    });
+
+    const color = await colorresponse.json();
+    setColors(color);
+
+    console.log("Hej", color);
   };
 
   const {
@@ -138,6 +153,11 @@ const UploadForm = () => {
         <input {...register("washing_instructions")} placeholder="Vask" type="text" name="washing_instructions" />
         {errors.washing_instructions && <p>{errors.washing_instructions.message}</p>}
         <button onClick={() => setColorFormIsOpen(true)}>Tilføj farve</button>
+
+        {colors.map((color, i) => (
+          <ProductColorsCard key={i} product_color_image_alt={`${color.number} ${color.name}`} product_color_number={color.number} product_color_image={color.image_color} />
+        ))}
+
         {uploadedColors.map((color, i) => (
           <ProductColorsCard key={i} product_color_image_alt={`${color.number} ${color.name}`} product_color_number={color.number} product_color_image={color.image_color_preview} />
         ))}
