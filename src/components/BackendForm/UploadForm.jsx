@@ -91,27 +91,37 @@ const UploadForm = () => {
     setColors(color);
   };
 
+  const uploadImages = async (image, folder) => {
+    await fetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL}storage/v1/object/${folder}/${image.name}`, {
+      method: "POST",
+      headers: {
+        apikey: process.env.NEXT_PUBLIC_API_KEY,
+        Authorization: `Bearer ${process.env.NEXT_PUBLIC_API_KEY}`,
+        "Content-Type": image.type,
+      },
+      body: image,
+    });
+  };
+
   // funktionen der køre når bruger har trykket på tilføj eller gem produkt
   const onSubmit = async (data) => {
     await new Promise((resolve) => setTimeout(resolve, 1000));
 
-    // Uploader produkt billede til supabase storage
-    await fetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/yarn_images/${productImage.name}`, {
-      method: "POST",
-      headers: {
-        apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
-        Authorization: `Bearer ${process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY}`,
-        "Content-Type": productImage.type,
-      },
-      body: productImage,
-    });
+    // Kalder funktionen, som uploader billederne til supabase storrage
+    await uploadImages(productImage, "yarn_images");
+
+    for (const color of uploadedColors) {
+      await uploadImages(color.image_full, "yarn_images/yarn_colors/Cashmere_klassik/image_full");
+
+      await uploadImages(color.image_color, "yarn_images/yarn_colors/Cashmere_klassik/image_color");
+    }
 
     // uploader produkt til supabase Yarn
-    const response = await fetch("https://aevgsntdoygowqbnpyil.supabase.co/rest/v1/yarn", {
+    const responseYarn = await fetch("https://aevgsntdoygowqbnpyil.supabase.co/rest/v1/yarn", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+        apikey: process.env.NEXT_PUBLIC_API_KEY,
         Prefer: "return=representation",
       },
       body: JSON.stringify({
@@ -130,25 +140,25 @@ const UploadForm = () => {
       }),
     });
 
-    const yarn = await response.json();
+    const yarn = await responseYarn.json();
     const yarnId = yarn[0].id;
 
     // uploader farve til api
     const colorsToUpload = uploadedColors.map((color) => ({
       yarn_id: yarnId,
-      name: color.name,
+      name: color.color,
       number: color.number,
       inventory: color.inventory,
       publish: color.publish,
-      image_full: `https://aevgsntdoygowqbnpyil.supabase.co/storage/v1/object/public/yarn_images/yarn_colors/Cashmere_klassik/image_full/${color.image_full}`,
-      image_color: `https://aevgsntdoygowqbnpyil.supabase.co/storage/v1/object/public/yarn_images/yarn_colors/Cashmere_klassik/image_color/${color.image_color}`,
+      image_full: `https://aevgsntdoygowqbnpyil.supabase.co/storage/v1/object/public/yarn_images/yarn_colors/Cashmere_klassik/image_full/${color.image_full.name}`,
+      image_color: `https://aevgsntdoygowqbnpyil.supabase.co/storage/v1/object/public/yarn_images/yarn_colors/Cashmere_klassik/image_color/${color.image_color.name}`,
     }));
 
     await fetch("https://aevgsntdoygowqbnpyil.supabase.co/rest/v1/colors", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+        apikey: process.env.NEXT_PUBLIC_API_KEY,
       },
       body: JSON.stringify(colorsToUpload),
     });
