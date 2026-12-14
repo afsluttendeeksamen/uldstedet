@@ -117,8 +117,8 @@ const UploadForm = () => {
     }
 
     // uploader produkt til supabase Yarn
-    const responseYarn = await fetch("https://aevgsntdoygowqbnpyil.supabase.co/rest/v1/yarn", {
-      method: "POST",
+    const responseYarn = await fetch(`https://aevgsntdoygowqbnpyil.supabase.co/rest/v1/yarn${id ? `?id=eq.${id}` : ""}`, {
+      method: id ? "PATCH" : "POST",
       headers: {
         "Content-Type": "application/json",
         apikey: process.env.NEXT_PUBLIC_API_KEY,
@@ -140,10 +140,13 @@ const UploadForm = () => {
       }),
     });
 
+    if (!responseYarn.ok) {
+      return;
+    }
+
     const yarn = await responseYarn.json();
     const yarnId = yarn[0].id;
 
-    // uploader farve til api
     const colorsToUpload = uploadedColors.map((color) => ({
       yarn_id: yarnId,
       name: color.color,
@@ -186,11 +189,11 @@ const UploadForm = () => {
         <button onClick={() => setColorFormIsOpen(true)}>Tilføj farve</button>
 
         {colors.map((color, i) => (
-          <ProductColorsCard key={i} product_color_image_alt={`${color.number} ${color.name}`} product_color_number={color.number} product_color_image={color.image_color} />
+          <ProductColorsCard key={i} color={color} product_color_image={color.image_color} />
         ))}
 
         {uploadedColors.map((color, i) => (
-          <ProductColorsCard key={i} product_color_image_alt={`${color.number} ${color.name}`} product_color_number={color.number} product_color_image={color.image_color_preview} />
+          <ProductColorsCard key={i} product_color_image={color.image_color_preview} color={color} />
         ))}
 
         <input {...register("price")} placeholder="Pris" type="number" name="price" />
@@ -199,7 +202,7 @@ const UploadForm = () => {
         {errors.description && <p>{errors.description.message}</p>}
 
         <button disabled={isSubmitting} type="submit">
-          {isSubmitting ? "Uploader..." : "Upload produkt"}
+          {isSubmitting ? "Tilføjer..." : id ? "Gem produkt" : "Tilføj produkt"}
         </button>
         {isSubmitSuccessful && (
           <dialog open>

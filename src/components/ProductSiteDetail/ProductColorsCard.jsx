@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-const ProductColorsCard = ({ setSeletedColor, setQuantity, color }) => {
+const ProductColorsCard = ({ setSeletedColor, setQuantity, color, product_color_image }) => {
   return (
     <div className="flex flex-col items-center">
       <button
@@ -10,7 +10,7 @@ const ProductColorsCard = ({ setSeletedColor, setQuantity, color }) => {
           setQuantity(1);
         }}
       >
-        <Image className="rounded-full" src={color.image_color} width={50} height={50} alt={`${color.number} ${color.name}`} />
+        <Image className="rounded-full" src={product_color_image} width={50} height={50} alt={`${color.number} ${color.name}`} />
       </button>
       <p>{color.number}</p>
     </div>
