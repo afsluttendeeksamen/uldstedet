@@ -29,6 +29,7 @@ const UploadForm = () => {
   const [colorFormIsOpen, setColorFormIsOpen] = useState(false);
   const [uploadedColors, setUploadedColors] = useState([]);
   const [productImage, setProductImage] = useState(null);
+  const [colors, setColors] = useState([]);
 
   // Indbyggede Next.js funktioner
   const router = useRouter();
@@ -36,6 +37,17 @@ const UploadForm = () => {
 
   // Henter URL parameter
   const id = searchParams.get("id");
+
+  // React Hook form
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { isSubmitting, isSubmitSuccessful, errors },
+  } = useForm({
+    resolver: zodResolver(uploadFormSchema),
+    mode: "onChange",
+  });
 
   // Hvis der er et id i URL køres funktionen fetchYarn
   useEffect(() => {
@@ -46,13 +58,15 @@ const UploadForm = () => {
 
   //Henter data om produktet, hvis man har trykket redigere, og der er et id i URL'en
   const fecthYarn = async () => {
-    const response = await fetch(`https://aevgsntdoygowqbnpyil.supabase.co/rest/v1/yarn?id=eq.${id}`, {
+    const yarnresponse = await fetch(`https://aevgsntdoygowqbnpyil.supabase.co/rest/v1/yarn?id=eq.${id}`, {
       headers: {
         apikey: process.env.NEXT_PUBLIC_API_KEY,
       },
       cache: "no-store",
     });
-    const yarn = await response.json();
+    const yarn = await yarnresponse.json();
+
+    // Indsætter data for det givne produkt ind i inputsfelterne
     reset({
       name: yarn[0].name,
       brand: yarn[0].brand,
@@ -64,42 +78,51 @@ const UploadForm = () => {
       washing_instructions: yarn[0].washing_instructions,
       description: yarn[0].description,
     });
+
+    // Henter farver ned
+    const colorresponse = await fetch(`https://aevgsntdoygowqbnpyil.supabase.co/rest/v1/colors?yarn_id=eq.${id}`, {
+      headers: {
+        apikey: process.env.NEXT_PUBLIC_API_KEY,
+      },
+      cache: "no-store",
+    });
+
+    const color = await colorresponse.json();
+    setColors(color);
   };
 
-  const {
-    register,
-    handleSubmit,
-    reset,
-    formState: { isSubmitting, isSubmitSuccessful, errors },
-  } = useForm({
-    resolver: zodResolver(uploadFormSchema),
-    mode: "onChange",
-  });
+  const uploadImages = async (image, folder) => {
+    await fetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL}storage/v1/object/${folder}/${image.name}`, {
+      method: "POST",
+      headers: {
+        apikey: process.env.NEXT_PUBLIC_API_KEY,
+        Authorization: `Bearer ${process.env.NEXT_PUBLIC_API_KEY}`,
+        "Content-Type": image.type,
+      },
+      body: image,
+    });
+  };
 
-  //Post til API'et
+  // funktionen der køre når bruger har trykket på tilføj eller gem produkt
   const onSubmit = async (data) => {
     await new Promise((resolve) => setTimeout(resolve, 1000));
 
-    console.log("Data:", data);
-    console.log("FILNAVN:", productImage.name);
+    // Kalder funktionen, som uploader billederne til supabase storrage
+    await uploadImages(productImage, "yarn_images");
 
-    // Uploader image_color billede til supabase storage
-    await fetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/yarn_images/${productImage.name}`, {
-      method: "POST",
-      headers: {
-        apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
-        Authorization: `Bearer ${process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY}`,
-        "Content-Type": productImage.type,
-      },
-      body: productImage,
-    });
+    for (const color of uploadedColors) {
+      await uploadImages(color.image_full, "yarn_images/yarn_colors/Cashmere_klassik/image_full");
+
+      await uploadImages(color.image_color, "yarn_images/yarn_colors/Cashmere_klassik/image_color");
+    }
 
     // uploader produkt til supabase Yarn
-    await fetch("https://aevgsntdoygowqbnpyil.supabase.co/rest/v1/yarn", {
+    const responseYarn = await fetch("https://aevgsntdoygowqbnpyil.supabase.co/rest/v1/yarn", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+        apikey: process.env.NEXT_PUBLIC_API_KEY,
+        Prefer: "return=representation",
       },
       body: JSON.stringify({
         created_at: "2026-11-30 17:56:59.019597+00",
@@ -115,6 +138,29 @@ const UploadForm = () => {
         image_url: `https://aevgsntdoygowqbnpyil.supabase.co/storage/v1/object/public/yarn_images/${productImage.name}`,
         key: "cashmereKlassik",
       }),
+    });
+
+    const yarn = await responseYarn.json();
+    const yarnId = yarn[0].id;
+
+    // uploader farve til api
+    const colorsToUpload = uploadedColors.map((color) => ({
+      yarn_id: yarnId,
+      name: color.color,
+      number: color.number,
+      inventory: color.inventory,
+      publish: color.publish,
+      image_full: `https://aevgsntdoygowqbnpyil.supabase.co/storage/v1/object/public/yarn_images/yarn_colors/Cashmere_klassik/image_full/${color.image_full.name}`,
+      image_color: `https://aevgsntdoygowqbnpyil.supabase.co/storage/v1/object/public/yarn_images/yarn_colors/Cashmere_klassik/image_color/${color.image_color.name}`,
+    }));
+
+    await fetch("https://aevgsntdoygowqbnpyil.supabase.co/rest/v1/colors", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        apikey: process.env.NEXT_PUBLIC_API_KEY,
+      },
+      body: JSON.stringify(colorsToUpload),
     });
   };
 
@@ -138,6 +184,11 @@ const UploadForm = () => {
         <input {...register("washing_instructions")} placeholder="Vask" type="text" name="washing_instructions" />
         {errors.washing_instructions && <p>{errors.washing_instructions.message}</p>}
         <button onClick={() => setColorFormIsOpen(true)}>Tilføj farve</button>
+
+        {colors.map((color, i) => (
+          <ProductColorsCard key={i} product_color_image_alt={`${color.number} ${color.name}`} product_color_number={color.number} product_color_image={color.image_color} />
+        ))}
+
         {uploadedColors.map((color, i) => (
           <ProductColorsCard key={i} product_color_image_alt={`${color.number} ${color.name}`} product_color_number={color.number} product_color_image={color.image_color_preview} />
         ))}

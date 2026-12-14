@@ -18,7 +18,7 @@ const productSiteDetail = async ({ params }) => {
   const product = products[0];
   console.log(product);
 
-  const response_colors = await fetch(`https://aevgsntdoygowqbnpyil.supabase.co/rest/v1/${product.key}?order=id.asc`, {
+  const response_colors = await fetch(`https://aevgsntdoygowqbnpyil.supabase.co/rest/v1/colors?yarn_id=eq.${id}&order=id.asc&select=*`, {
     headers: {
       apikey: process.env.NEXT_PUBLIC_API_KEY,
     },
@@ -27,7 +27,6 @@ const productSiteDetail = async ({ params }) => {
 
   const colors = await response_colors.json();
   console.log(colors);
-
   return (
     <>
       <Header left_text={"Fri fragt på ordre over 500 DKK"} middel_text={"1-5 dages levering"} right_text={"Tlf: +45 45 88 10 88"} />

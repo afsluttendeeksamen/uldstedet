@@ -38,55 +38,12 @@ const UploadColor = ({ setColorFormIsOpen, setUploadedColors }) => {
       image_color: imageColor,
       image_color_preview: URL.createObjectURL(imageColor),
     };
+
     setUploadedColors((previousColors) => [...previousColors, newColor]);
-
-    // Uploader image_full billde til supabase storage
-    const response = await fetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/yarn_images/yarn_colors/Cashmere_klassik/image_full/${imageFull.name}`, {
-      method: "POST",
-      headers: {
-        apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
-        "Content-Type": imageFull.type,
-      },
-      body: imageFull,
-    });
-
-    // Uploader image_color billede til supabase storage
-    await fetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/yarn_images/yarn_colors/Cashmere_klassik/image_color/${imageColor.name}`, {
-      method: "POST",
-      headers: {
-        apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
-        Authorization: `Bearer ${process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY}`,
-        "Content-Type": imageColor.type,
-      },
-      body: imageColor,
-    });
-
-    // Post data til API'et
-    await fetch("https://aevgsntdoygowqbnpyil.supabase.co/rest/v1/cashmereKlassik", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
-      },
-      body: JSON.stringify({
-        name: data.color,
-        number: data.number,
-        inventory: data.inventory,
-        status: true,
-        publish: data.publish,
-        expected_inventory: data.expected_inventory || null,
-        expected_inventory_date: data.expected_inventory_date || null,
-        image_full: `https://aevgsntdoygowqbnpyil.supabase.co/storage/v1/object/public/yarn_images/yarn_colors/Cashmere_klassik/image_full/${imageFull.name}`,
-        image_color: `https://aevgsntdoygowqbnpyil.supabase.co/storage/v1/object/public/yarn_images/yarn_colors/Cashmere_klassik/image_color/${imageColor.name}`,
-      }),
-    });
 
     reset();
 
-    // Lukker farveformularen efter 1 sekund
-    setTimeout(() => {
-      setColorFormIsOpen(false);
-    }, 1000);
+    setColorFormIsOpen(false);
   };
 
   return (
