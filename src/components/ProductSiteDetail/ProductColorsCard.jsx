@@ -44,9 +44,16 @@ const handleClick = async (color) => {
         )}
          {firstpath === "ProductSiteDetail" &&
         publishDate >= startDate &&
-        publishDate <= endDate && (
+        publishDate <= endDate && 
+        !(color.inventory === 0 && color.expected_inventory > 0) &&
+        
+       (
     <p>Ny</p>
   )}
+    {firstpath === "ProductSiteDetail" &&
+       color.inventory === 0 && color.expected_inventory > 0 &&(
+    <p>Forudbestil</p>
+    )}
         
       <button
         className="cursor-pointer"

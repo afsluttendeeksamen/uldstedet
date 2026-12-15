@@ -37,13 +37,21 @@ const BuyContainer = ({ product_name, quantity, setQuantity, activeColor, produc
           <p>
             {product.name} {activeColor.name} {activeColor.number}
           </p>
-          <p>{`${activeColor.inventory === 0 ? "Udsolgt" : "På lager"}`}</p>
+          <p>{activeColor.inventory === 0 && activeColor.expected_inventory > 0
+      ? `Forventet på lager ${new Date(activeColor.expected_inventory_date).toLocaleDateString("da-DK", {day:"numeric", month: "long", year:"numeric"})}`
+      : activeColor.inventory === 0
+      ? "Udsolgt"
+      : "På lager"}</p>
         </div>
       </div>
 
       <div>
         <NumberOfItemContainer product_price={product.price} setQuantity={setQuantity} quantity={quantity} inventory={activeColor.inventory} expected_inventory={activeColor.expected_inventory} />
-        <CtaButton cta_button_text={`${activeColor.inventory === 0 ? "Udsolgt" : "Læg i kurv"}`} onClick={handleAddToCart} disabled={activeColor.inventory === 0} />
+        <CtaButton cta_button_text={activeColor.inventory === 0 && activeColor.expected_inventory > 0
+      ? "Forudbestil"
+      : activeColor.inventory === 0
+      ? "Udsolgt"
+      : "Læg i kurv"} onClick={handleAddToCart} disabled={activeColor.inventory === 0} />
       </div>
     </section>
   );
