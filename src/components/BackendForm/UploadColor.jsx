@@ -48,6 +48,7 @@ const UploadColor = ({ setColorFormIsOpen, setUploadedColors }) => {
 
   return (
     <section className="bg-white shadow-md shadow-black/50  p-8 w-[80%] z-10 form_input">
+      <button onClick={() => {setColorFormIsOpen(false);reset();}}>X</button>
       <h1>Upload farve</h1>
       <form onSubmit={handleSubmit(onSubmit)}>
         <input {...register("color")} placeholder="Farvenavn" type="text" name="color" />
