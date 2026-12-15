@@ -2,7 +2,7 @@ import Image from "next/image";
 
 const CategoriesCard = ({ category_image, category_image_alt_text, category }) => {
   return (
-    <div className="relative aspect-[1.42] overflow-hidden rounded-md">
+    <div className="relative aspect-[1.42] overflow-hidden rounded-md hover:scale-105 transition-transform duration-300">
       <Image
         src={category_image}
         width={300}

@@ -9,6 +9,9 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useState, useEffect } from "react";
 import ProductColorsCard from "../ProductSiteDetail/ProductColorsCard";
 import ImageUpload from "./ImageUpload";
+import CtaButton from "../GlobalComponents/CtaButton";
+import { HiArrowLongRight } from "react-icons/hi2";
+
 
 // Zod skema til live valideringen
 const uploadFormSchema = z.object({
@@ -171,37 +174,81 @@ const UploadForm = () => {
     <section>
       <h1>Udfyld formular</h1>
 
-      <form onSubmit={handleSubmit(onSubmit)}>
-        <ImageUpload stateFunction={setProductImage} register={register} error={errors.product_image} error_message={errors.product_image?.message} stateVariable={productImage} htmlFor="product_image" id="product_image" />
-        <input {...register("name")} placeholder="Garnnavn" type="text" />
-        {errors.name && <p>{errors.name.message}</p>}
-        <input {...register("brand")} placeholder="Garnmærke" type="text" name="brand" />
-        {errors.brand && <p>{errors.brand.message}</p>}
-        <input {...register("material")} placeholder="Materiale" type="text" name="material" />
-        {errors.material && <p>{errors.material.message}</p>}
-        <input {...register("gauge")} placeholder="Strikkefasthed" type="text" name="gauge" />
-        {errors.gauge && <p>{errors.gauge.message}</p>}
-        <input {...register("recommended_needles")} placeholder="Anbefaldet pinde" type="text" name="recommended_needles" />
-        {errors.recommended_needles && <p>{errors.recommended_needles.message}</p>}
-        <input {...register("meter")} placeholder="Løbelængde" type="text" name="meter" />
-        <input {...register("washing_instructions")} placeholder="Vask" type="text" name="washing_instructions" />
-        {errors.washing_instructions && <p>{errors.washing_instructions.message}</p>}
-        <button onClick={() => setColorFormIsOpen(true)}>Tilføj farve</button>
+      <form  onSubmit={handleSubmit(onSubmit)}>
+        <div className="form_input">
+        <div>
+        <p>Garnnavn</p>
+        <input {...register("name")} placeholder="Garnnavn" type="text" className={errors.name ? "input-error" : ""} />
+        {errors.name && <p className="error-text">{errors.name.message}</p>}
+        </div>
+        <div>
+        <p>Garnmærke</p>
+        <input {...register("brand")} placeholder="Garnmærke" type="text" name="brand" className={errors.brand ? "input-error" : ""} />
+        {errors.brand && <p className="error-text">{errors.brand.message}</p>}
+        </div>
+        <div>
+          <p>Materiale</p>
+        <input {...register("material")} placeholder="Materiale" type="text" name="material" className={errors.material ? "input-error" : ""} />
+        {errors.material && <p className="error-text">{errors.material.message}</p>}
+        </div>
+        <div>
+          <p>Strikkefasthed</p>
+        <input {...register("gauge")} placeholder="Strikkefasthed" type="text" name="gauge" className={errors.gauge ? "input-error" : ""} />
+        {errors.gauge && <p className="error-text">{errors.gauge.message}</p>}
+        </div>
+        <div>
+          <p>Anbefaldet pinde</p>
+        <input {...register("recommended_needles")} placeholder="Anbefaldet pinde" type="text" name="recommended_needles" className={errors.recommended_needles ? "input-error" : ""} />
+        {errors.recommended_needles && <p className="error-text">{errors.recommended_needles.message}</p>}
+        </div>
+        <div>
+        <p>Løbelængde</p>
+        <input {...register("meter")} placeholder="Løbelængde" type="text" name="meter" className={errors.meter ? "input-error" : ""} />
+        {errors.meter && <p className="error-text">{errors.meter.message}</p>}
+        </div>
+        <div>
+        <p>Vask</p>
+        <input {...register("washing_instructions")} placeholder="Vask" type="text" name="washing_instructions" className={errors.washing_instructions ? "input-error" : ""} />
+        {errors.washing_instructions && <p className="error-text">{errors.washing_instructions.message}</p>}
+        </div>
+        <div>
+        <p>Pris</p>
+        <input {...register("price")} placeholder="Pris" type="number" name="price" className={errors.price ? "input-error" : ""} />
+        {errors.price && <p className="error-text">{errors.price.message}</p>}
+        </div>
+        <div>
+        <p>Beskrivelse</p>
+        <input {...register("description")} placeholder="Beskrivelse" type="textarea" name="description" className={errors.description ? "input-error" : ""} />
+        {errors.description && <p className="error-text">{errors.description.message}</p>}
+        </div>
+        </div>
+        <div className="colorContainer mt-5">
+           <CtaButton cta_button_text="Tilføj farve" onClick={() => setColorFormIsOpen(true)}></CtaButton>
 
-        {colors.map((color, i) => (
-          <ProductColorsCard key={i} color={color} product_color_image={color.image_color} isUploaded={true} setColors={setColors}/>
-        ))}
+        <div className="colorGrid">
+          {colors.map((color, i) => (
+            <ProductColorsCard
+              key={i}
+              color={color}
+              product_color_image={color.image_color}
+              isUploaded={true}
+              setColors={setColors}
+            />
+          ))}
 
-        {uploadedColors.map((color, i) => (
-          <ProductColorsCard key={i} product_color_image={color.image_color_preview} color={color} isUploaded={false} setUploadedColors={setUploadedColors}/>
-        ))}
+          {uploadedColors.map((color, i) => (
+            <ProductColorsCard
+              key={i}
+              product_color_image={color.image_color_preview}
+              color={color}
+              isUploaded={false}
+              setUploadedColors={setUploadedColors}
+            />
+          ))}
+        </div>
+        </div>
 
-        <input {...register("price")} placeholder="Pris" type="number" name="price" />
-        {errors.price && <p>{errors.price.message}</p>}
-        <input {...register("description")} placeholder="Beskrivelse" type="text" name="description" />
-        {errors.description && <p>{errors.description.message}</p>}
-
-        <button disabled={isSubmitting} type="submit">
+        <button disabled={isSubmitting} type="submit" className="bg-[var(--color-surface-highlight-secondary)] hover:brightness-90 transition-all px-5 py-1 text-white rounded-[6px] shadow cursor-pointer">
           {isSubmitting ? "Tilføjer..." : id ? "Gem produkt" : "Tilføj produkt"}
         </button>
         {isSubmitSuccessful && (
@@ -214,7 +261,8 @@ const UploadForm = () => {
           </dialog>
         )}
       </form>
-      <Link href="/BackendHome">Gå tilbage til produktlisten</Link>
+      <Link href="/BackendHome" className="font-[family-name:var(--font-inria-serif)] flex gap-4 items-center hover:underline cursor-pointer mt-5"> <HiArrowLongRight />
+                      Gå til webshop</Link>
       {colorFormIsOpen && (
         <div className="absolute inset-0 flex justify-center items-center">
           <UploadColor setColorFormIsOpen={setColorFormIsOpen} setUploadedColors={setUploadedColors} />

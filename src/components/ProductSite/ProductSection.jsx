@@ -19,7 +19,7 @@ const ProductSection = async ({ title, searchParams }) => {
     <section>
       <h2>{title}</h2>
 
-      <div className="flex flex-wrap gap-4 justify-center">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4 justify-items-center">
         {filteredProducts.map((product) => (
           <ProductCard key={product.id} id={product.id} title={product.name} price={product.price} product_image={product.image_url} />
         ))}

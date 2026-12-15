@@ -6,7 +6,7 @@ export default async function BakendForm() {
   return (
     <div className="min-h-screen flex flex-col">
       <Header middel_text={"MedarbejderPortal"} backend={true} />
-      <main className="flex-1 flex justify-center">
+      <main>
         <Suspense>
           <UploadForm />
         </Suspense>
