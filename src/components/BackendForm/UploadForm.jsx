@@ -177,35 +177,46 @@ const UploadForm = () => {
       <form  onSubmit={handleSubmit(onSubmit)}>
         <div className="form_input">
         <div>
+        <p>Garnnavn</p>
         <input {...register("name")} placeholder="Garnnavn" type="text" className={errors.name ? "input-error" : ""} />
         {errors.name && <p className="error-text">{errors.name.message}</p>}
         </div>
         <div>
+        <p>Garnmærke</p>
         <input {...register("brand")} placeholder="Garnmærke" type="text" name="brand" className={errors.brand ? "input-error" : ""} />
         {errors.brand && <p className="error-text">{errors.brand.message}</p>}
         </div>
         <div>
+          <p>Materiale</p>
         <input {...register("material")} placeholder="Materiale" type="text" name="material" className={errors.material ? "input-error" : ""} />
         {errors.material && <p className="error-text">{errors.material.message}</p>}
         </div>
         <div>
+          <p>Strikkefasthed</p>
         <input {...register("gauge")} placeholder="Strikkefasthed" type="text" name="gauge" className={errors.gauge ? "input-error" : ""} />
         {errors.gauge && <p className="error-text">{errors.gauge.message}</p>}
         </div>
         <div>
+          <p>Anbefaldet pinde</p>
         <input {...register("recommended_needles")} placeholder="Anbefaldet pinde" type="text" name="recommended_needles" className={errors.recommned_needles ? "input-error" : ""} />
         {errors.recommended_needles && <p className="error-text">{errors.recommended_needles.message}</p>}
         </div>
-        <input {...register("meter")} placeholder="Løbelængde" type="text" name="meter" />
         <div>
+        <p>Løbelængde</p>
+        <input {...register("meter")} placeholder="Løbelængde" type="text" name="meter" />
+        </div>
+        <div>
+        <p>Vask</p>
         <input {...register("washing_instructions")} placeholder="Vask" type="text" name="washing_instructions" className={errors.washing_instructions ? "input-error" : ""} />
         {errors.washing_instructions && <p className="error-text">{errors.washing_instructions.message}</p>}
         </div>
         <div>
+        <p>Pris</p>
         <input {...register("price")} placeholder="Pris" type="number" name="price" />
         {errors.price && <p>{errors.price.message}</p>}
         </div>
         <div>
+        <p>Beskrivelse</p>
         <input {...register("description")} placeholder="Beskrivelse" type="textarea" name="description" />
         {errors.description && <p>{errors.description.message}</p>}
         </div>
