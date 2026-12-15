@@ -37,49 +37,57 @@ const handleClick = async (color) => {
   
   console.log(firstpath)
   return (
-    <div className="flex flex-col items-center">
-      <div>
-        {firstpath !== "ProductSiteDetail" &&(
-        <button onClick={() => handleClick(color)}>X</button>
-        )}
-         {firstpath === "ProductSiteDetail" &&
-        publishDate >= startDate &&
-        publishDate <= endDate && 
-        !(color.inventory === 0 && color.expected_inventory > 0) &&
-        
-       (
-    <p>Ny</p>
-  )}
-    {firstpath === "ProductSiteDetail" &&
-       color.inventory === 0 && color.expected_inventory > 0 &&(
-    <p>Forudbestil</p>
-    )}
-        
+   <div className="flex flex-col items-center">
+  <div className="grid">
+    {firstpath !== "ProductSiteDetail" && (
       <button
-        className="cursor-pointer"
-        onClick={() => {
-          setSeletedColor(color.number);
-          setQuantity(1);
-        }}
+        onClick={() => handleClick(color)}
+  className="col-start-1 row-start-1 justify-self-end self-start z-10 bg-white rounded-full w-5 h-5 flex items-center justify-center shadow-md text-gray-700 hover:scale-110 transition-transform duration-200 cursor-pointer"
       >
-<div className={`relative rounded-full overflow-hidden ${
-  color.inventory === 0
-    ? "after:content-[''] after:absolute after:top-1/2 after:left-0 after:w-full after:h-[2px] after:bg-gray-500 after:-rotate-45"
-    : ""
-}`}>
-  <Image
-    className={`${color.inventory === 0 ? "opacity-25" : ""} rounded-full`}
-    src={product_color_image}
-    width={50}
-    height={50}
-    alt={`${color.number} ${color.name}`}
-  />
-</div>      
-</button>
-      </div>
+        X
+      </button>
+    )}
 
-      <p>{color.number}</p>
-    </div>
+    {firstpath === "ProductSiteDetail" &&
+      publishDate >= startDate &&
+      publishDate <= endDate &&
+      !(color.inventory === 0 && color.expected_inventory > 0) && (
+<p className="col-start-1 row-start-1 justify-self-end self-start z-10 bg-white rounded-full px-1.5 py-0.5 text-xs shadow-md text-gray-700 hover:scale-110 transition-transform duration-200 cursor-pointer translate-x-1 -translate-y-1">Ny</p>
+      )}
+
+    {firstpath === "ProductSiteDetail" &&
+      color.inventory === 0 &&
+      color.expected_inventory > 0 && (
+        <p className="col-start-1 row-start-1 justify-self-end self-start z-10 bg-white rounded-full px-1.5 py-0.5 text-xs shadow-md text-gray-700 hover:scale-110 transition-transform duration-200 cursor-pointer translate-x-1 -translate-y-1">Forudbestil</p>
+      )}
+
+    <button
+      className="col-start-1 row-start-1 cursor-pointer"
+      onClick={() => {
+        setSeletedColor(color.number);
+        setQuantity(1);
+      }}
+    >
+      <div
+        className={`relative rounded-full overflow-hidden ${
+          firstpath === "ProductSiteDetail" && color.inventory === 0
+            ? "after:content-[''] after:absolute after:top-1/2 after:left-0 after:w-full after:h-[2px] after:bg-gray-500 after:-rotate-45"
+            : ""
+        }`}
+      >
+        <Image
+          className={`${color.inventory === 0 ? "opacity-25" : ""} rounded-full`}
+          src={product_color_image}
+          width={50}
+          height={50}
+          alt={`${color.number} ${color.name}`}
+        />
+      </div>
+    </button>
+  </div>
+
+  <p>{color.number}</p>
+</div>
   );
 };
 
