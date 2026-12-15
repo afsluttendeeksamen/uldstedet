@@ -198,12 +198,13 @@ const UploadForm = () => {
         </div>
         <div>
           <p>Anbefaldet pinde</p>
-        <input {...register("recommended_needles")} placeholder="Anbefaldet pinde" type="text" name="recommended_needles" className={errors.recommned_needles ? "input-error" : ""} />
+        <input {...register("recommended_needles")} placeholder="Anbefaldet pinde" type="text" name="recommended_needles" className={errors.recommended_needles ? "input-error" : ""} />
         {errors.recommended_needles && <p className="error-text">{errors.recommended_needles.message}</p>}
         </div>
         <div>
         <p>Løbelængde</p>
-        <input {...register("meter")} placeholder="Løbelængde" type="text" name="meter" />
+        <input {...register("meter")} placeholder="Løbelængde" type="text" name="meter" className={errors.meter ? "input-error" : ""} />
+        {errors.meter && <p className="error-text">{errors.meter.message}</p>}
         </div>
         <div>
         <p>Vask</p>
@@ -212,13 +213,13 @@ const UploadForm = () => {
         </div>
         <div>
         <p>Pris</p>
-        <input {...register("price")} placeholder="Pris" type="number" name="price" />
-        {errors.price && <p>{errors.price.message}</p>}
+        <input {...register("price")} placeholder="Pris" type="number" name="price" className={errors.price ? "input-error" : ""} />
+        {errors.price && <p className="error-text">{errors.price.message}</p>}
         </div>
         <div>
         <p>Beskrivelse</p>
-        <input {...register("description")} placeholder="Beskrivelse" type="textarea" name="description" />
-        {errors.description && <p>{errors.description.message}</p>}
+        <input {...register("description")} placeholder="Beskrivelse" type="textarea" name="description" className={errors.description ? "input-error" : ""} />
+        {errors.description && <p className="error-text">{errors.description.message}</p>}
         </div>
         </div>
         <div className="colorContainer mt-5">
