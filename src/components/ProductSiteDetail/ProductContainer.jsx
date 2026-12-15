@@ -22,7 +22,7 @@ const ProductContainer = ({ product, colors }) => {
         <h4>{product.material}</h4>
         <ProductInformationContainer product={product} />
         <ProductColorsContainer setSeletedColor={setSeletedColor} setQuantity={setQuantity} colors={colors} />
-        <ByeContainer activeColor={activeColor} product={product} quantity={quantity} setQuantity={setQuantity} />
+        <ByeContainer activeColor={activeColor} product={product} quantity={quantity} setQuantity={setQuantity} colors={colors} />
         <h4>Beskrivelse</h4>
         <div className="bg-black/30 w-full h-[1px]"></div>
         <p>{product.description}</p>

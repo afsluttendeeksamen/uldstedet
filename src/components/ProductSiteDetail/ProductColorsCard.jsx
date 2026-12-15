@@ -55,8 +55,20 @@ const handleClick = async (color) => {
           setQuantity(1);
         }}
       >
-        <Image className="rounded-full" src={product_color_image} width={50} height={50} alt={`${color.number} ${color.name}`} />
-      </button>
+<div className={`relative rounded-full overflow-hidden ${
+  color.inventory === 0
+    ? "after:content-[''] after:absolute after:top-1/2 after:left-0 after:w-full after:h-[2px] after:bg-gray-500 after:-rotate-45"
+    : ""
+}`}>
+  <Image
+    className={`${color.inventory === 0 ? "opacity-25" : ""} rounded-full`}
+    src={product_color_image}
+    width={50}
+    height={50}
+    alt={`${color.number} ${color.name}`}
+  />
+</div>      
+</button>
       </div>
 
       <p>{color.number}</p>
