@@ -7,6 +7,10 @@ import { usePathname } from "next/navigation";
 const ProductColorsCard = ({ setSeletedColor, setQuantity, color, product_color_image, isUploaded, setUploadedColors, setColors }) => {
   const pathname = usePathname();
   const firstpath = pathname.split("/")[1]
+  const endDate = new Date();
+  const startDate = new Date();
+  startDate.setDate(startDate.getDate()-10);
+  const publishDate = new Date(color.publish);
 
 const handleClick = async (color) => {
   if (isUploaded) {
@@ -38,6 +42,11 @@ const handleClick = async (color) => {
         {firstpath !== "ProductSiteDetail" &&(
         <button onClick={() => handleClick(color)}>X</button>
         )}
+         {firstpath === "ProductSiteDetail" &&
+        publishDate >= startDate &&
+        publishDate <= endDate && (
+    <p>Ny</p>
+  )}
         
       <button
         className="cursor-pointer"
