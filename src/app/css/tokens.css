@@ -13,7 +13,7 @@
   --spacing-xl: 48px;
   --spacing-2xl: 64px;
   --spacing-3xl: 96px;
-  --spacing-4xl: 128px;
+  --spacing-4xl: 150px;
 
   /* ==== Typography ==== */
   --step-p2: clamp(0.7rem, 0.65rem + 0.15vw, 0.8rem);
