@@ -48,3 +48,18 @@ button {
   border: 1px solid rgb(0 0 0 / 50%);
   border-radius: 6px;
 }
+
+/************* Swiper **************/
+
+.swiper-button-next,
+.swiper-button-prev {
+  color: black !important;
+}
+
+.swiper-pagination-bullet {
+  background-color: gray !important;
+}
+
+.swiper-pagination-bullet-active {
+  background-color: black !important;
+}
