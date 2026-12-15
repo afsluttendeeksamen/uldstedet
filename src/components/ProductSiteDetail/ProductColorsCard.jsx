@@ -7,6 +7,10 @@ import { usePathname } from "next/navigation";
 const ProductColorsCard = ({ setSeletedColor, setQuantity, color, product_color_image, isUploaded, setUploadedColors, setColors }) => {
   const pathname = usePathname();
   const firstpath = pathname.split("/")[1]
+  const endDate = new Date();
+  const startDate = new Date();
+  startDate.setDate(startDate.getDate()-10);
+  const publishDate = new Date(color.publish);
 
 const handleClick = async (color) => {
   if (isUploaded) {
@@ -38,6 +42,18 @@ const handleClick = async (color) => {
         {firstpath !== "ProductSiteDetail" &&(
         <button onClick={() => handleClick(color)}>X</button>
         )}
+         {firstpath === "ProductSiteDetail" &&
+        publishDate >= startDate &&
+        publishDate <= endDate && 
+        !(color.inventory === 0 && color.expected_inventory > 0) &&
+        
+       (
+    <p>Ny</p>
+  )}
+    {firstpath === "ProductSiteDetail" &&
+       color.inventory === 0 && color.expected_inventory > 0 &&(
+    <p>Forudbestil</p>
+    )}
         
       <button
         className="cursor-pointer"
@@ -46,8 +62,20 @@ const handleClick = async (color) => {
           setQuantity(1);
         }}
       >
-        <Image className="rounded-full" src={product_color_image} width={50} height={50} alt={`${color.number} ${color.name}`} />
-      </button>
+<div className={`relative rounded-full overflow-hidden ${
+  color.inventory === 0
+    ? "after:content-[''] after:absolute after:top-1/2 after:left-0 after:w-full after:h-[2px] after:bg-gray-500 after:-rotate-45"
+    : ""
+}`}>
+  <Image
+    className={`${color.inventory === 0 ? "opacity-25" : ""} rounded-full`}
+    src={product_color_image}
+    width={50}
+    height={50}
+    alt={`${color.number} ${color.name}`}
+  />
+</div>      
+</button>
       </div>
 
       <p>{color.number}</p>
