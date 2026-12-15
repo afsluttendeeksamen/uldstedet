@@ -17,7 +17,7 @@ const ProductContainer = ({ product, colors }) => {
       <div className="">
         <ProductImage activeColor={activeColor} />
       </div>
-      <div>
+      <div className="flex flex-col gap-[var(--spacing-sm)]">
         <h1>{product.name}</h1>
         <h4>{product.material}</h4>
         <ProductInformationContainer product={product} />
