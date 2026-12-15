@@ -189,11 +189,11 @@ const UploadForm = () => {
         <button onClick={() => setColorFormIsOpen(true)}>Tilføj farve</button>
 
         {colors.map((color, i) => (
-          <ProductColorsCard key={i} color={color} product_color_image={color.image_color} />
+          <ProductColorsCard key={i} color={color} product_color_image={color.image_color} isUploaded={true} setColors={setColors}/>
         ))}
 
         {uploadedColors.map((color, i) => (
-          <ProductColorsCard key={i} product_color_image={color.image_color_preview} color={color} />
+          <ProductColorsCard key={i} product_color_image={color.image_color_preview} color={color} isUploaded={false} setUploadedColors={setUploadedColors}/>
         ))}
 
         <input {...register("price")} placeholder="Pris" type="number" name="price" />

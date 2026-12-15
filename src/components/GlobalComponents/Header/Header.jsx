@@ -1,11 +1,15 @@
+"use client"
 import Banner from "./Banner";
 import Basket from "./Basket";
 import Logo from "./Logo";
 import Menu from "./Menu";
 import Search from "./Search";
 import { HiArrowLongRight } from "react-icons/hi2";
+import { useRouter } from "next/navigation";
 
 const Header = ({ left_text, middel_text, right_text, backend = false }) => {
+  const router = useRouter();
+  
   return (
     <div>
       <Banner left_text={left_text} middel_text={middel_text} right_text={right_text} />
@@ -35,7 +39,7 @@ const Header = ({ left_text, middel_text, right_text, backend = false }) => {
 
           <div className="flex justify-end items-center gap-2">
             {backend ? (
-              <button className="flex gap-4 items-center hover:underline cursor-pointer">
+              <button onClick={() => router.push("/")} className="flex gap-4 items-center hover:underline cursor-pointer">
                 <HiArrowLongRight />
                 Gå til webshop
               </button>
