@@ -45,8 +45,6 @@ setProducts((prev) =>
 );
 
 };
-
-
   return (
     <section className="px-[2rem]">
       <div className="flex justify-between">

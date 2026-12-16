@@ -11,15 +11,9 @@ const BackendProductCard = ({ id, title, index, onDelete }) => {
         <button className="cursor-pointer hover:underline" onClick={() => router.push(`BackendForm?id=${id}`)}>
           Rediger
         </button>
-        <button
-  onClick={() => {
-    console.log("Der er klikket på X", id);
-    onDelete();
-  }}
-  className="cursor-pointer"
->
-  <IoCloseOutline />
-</button>
+        <button onClick={onDelete} className="cursor-pointer hover:scale-110">
+          <IoCloseOutline />
+        </button>
       </div>
     </section>
   );

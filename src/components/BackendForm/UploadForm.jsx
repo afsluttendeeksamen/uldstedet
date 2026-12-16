@@ -262,7 +262,7 @@ const UploadForm = () => {
         </section>
         )}
       <Link href="/BackendHome" className="font-[family-name:var(--font-inria-serif)] flex gap-4 items-center hover:underline cursor-pointer mt-5"> <HiArrowLongRight />
-                      Gå til webshop</Link>
+                      Gå til produktoversigt</Link>
       {colorFormIsOpen && (
         <div className="absolute inset-0 flex justify-center items-center">
           <UploadColor setColorFormIsOpen={setColorFormIsOpen} setUploadedColors={setUploadedColors} />
