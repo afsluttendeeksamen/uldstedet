@@ -12,7 +12,7 @@ import { IoIosArrowForward } from "react-icons/io";
 
 
 
-const NewsCard = ({ products }) => {
+const NewsCard = ({ products, colors }) => {
   return (
     <div className="px-[2rem]">
       <h1 className="text-center mb-[var(--spacing-md)]">Nyheder</h1>
@@ -47,12 +47,23 @@ const NewsCard = ({ products }) => {
           }}
           
         >
-          {products.map((product) => (
-            <SwiperSlide key={product.id}>
-              <ProductCard id={product.id} title={product.name} price={product.price} product_image={product.image_url} />
-            </SwiperSlide>
-            
-          ))}
+          {products.map((product) => {
+            // Find farven med det laveste nummer
+            const lowestColor = colors
+              .filter((color) => color.yarn_id === product.id)
+              .sort((a, b) => Number(a.number) - Number(b.number))[0];
+
+            return (
+              <SwiperSlide key={product.id}>
+                <ProductCard
+                  id={product.id}
+                  title={product.name}
+                  price={product.price}
+                  product_image={lowestColor?.image_full}
+                />
+              </SwiperSlide>
+            );
+          })};
         </Swiper>
          <button className="custom-prev absolute left-0 top-1/2 -translate-y-1/2 text-6xl hover:scale-120 transition-transform duration-200"> <IoIosArrowBack /></button>
          <button className="custom-next absolute right-0 top-1/2 -translate-y-1/2 text-6xl hover:scale-120 transition-transform duration-200"><IoIosArrowForward /></button>
