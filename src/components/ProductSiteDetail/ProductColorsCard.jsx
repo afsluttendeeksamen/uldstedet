@@ -42,6 +42,7 @@ const handleClick = async (color) => {
     {firstpath !== "ProductSiteDetail" && (
       <button
         onClick={() => handleClick(color)}
+        type="button"
   className="col-start-1 row-start-1 justify-self-end self-start z-10 bg-white rounded-full w-5 h-5 flex items-center justify-center shadow-md text-gray-700 hover:scale-110 transition-transform duration-200 cursor-pointer"
       >
         X
