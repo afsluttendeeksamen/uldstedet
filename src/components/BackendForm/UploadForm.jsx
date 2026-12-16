@@ -94,8 +94,7 @@ const UploadForm = () => {
   };
 
   const uploadImages = async (image, folder) => {
-    console.log("Billede:", image);
-  console.log("Mappe:", folder);
+   
     await fetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL}storage/v1/object/${folder}/${image.name}`, {
       method: "POST",
       headers: {
@@ -109,6 +108,7 @@ const UploadForm = () => {
 
   // funktionen der køre når bruger har trykket på tilføj eller gem produkt
   const onSubmit = async (data) => {
+
     await new Promise((resolve) => setTimeout(resolve, 1000));
 
     for (const color of uploadedColors) {
@@ -119,33 +119,45 @@ const UploadForm = () => {
 
     // uploader produkt til supabase Yarn
     const responseYarn = await fetch(`https://aevgsntdoygowqbnpyil.supabase.co/rest/v1/yarn${id ? `?id=eq.${id}` : ""}`, {
+      
       method: id ? "PATCH" : "POST",
       headers: {
         "Content-Type": "application/json",
         apikey: process.env.NEXT_PUBLIC_API_KEY,
         Prefer: "return=representation",
       },
-      body: JSON.stringify({
-        created_at: "2026-11-30 17:56:59.019597+00",
-        name: data.name,
-        brand: data.brand,
-        material: data.material,
-        gauge: data.gauge,
-        recommended_needles: data.recommended_needles,
-        length: data.meter,
-        washing_instructions: data.washing_instructions,
-        price: data.price,
-        description: data.description,
-        key: "cashmereKlassik",
-      }),
-    });
+     body: JSON.stringify({
+  ...(id ? {} : {
+    created_at: "2026-11-30 17:56:59.019597+00",
+    key: "cashmereKlassik",
+  }),
+  name: data.name,
+  brand: data.brand,
+  material: data.material,
+  gauge: data.gauge,
+  recommended_needles: data.recommended_needles,
+  length: data.meter,
+  washing_instructions: data.washing_instructions,
+  price: data.price,
+  description: data.description,
+}),
+      },
+    );
 
     if (!responseYarn.ok) {
       return;
     }
 
     const yarn = await responseYarn.json();
-    const yarnId = yarn[0].id;
+
+
+const yarnId = id || yarn[0]?.id;
+
+
+    if (!yarnId) {
+    console.error("Produktets ID kunne ikke findes");
+    return;
+    }
 
     const colorsToUpload = uploadedColors.map((color) => ({
       yarn_id: yarnId,
@@ -254,10 +266,10 @@ const UploadForm = () => {
       <section className="fixed inset-0 z-50 flex justify-center items-center bg-black/70">
           <dialog open className="fixed inset-0 m-auto z-50 bg-white p-10 rounded-lg shadow-xl text-center ">
             <p className="mb-5">Produktet er blevet uploadet!</p>
-            <form className="flex gap-4 justify-center" method="dialog">
+            <div className="flex gap-4 justify-center" method="dialog">
               <button className="bg-[var(--color-surface-highlight-secondary)] hover:brightness-90 transition-all px-5 py-1 text-white rounded-[6px] shadow cursor-pointer" onClick={() => {reset(); setUploadedColors([]);}}> Upload nyt produkt </button>
               <button className="bg-[var(--color-surface-highlight-secondary)] hover:brightness-90 transition-all px-5 py-1 text-white rounded-[6px] shadow cursor-pointer" onClick={() => router.push("/BackendHome")}>Gå tilbage til produktlisten</button>
-            </form>
+            </div>
           </dialog>
         </section>
         )}

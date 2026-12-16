@@ -31,7 +31,6 @@ const UploadColor = ({ setColorFormIsOpen, setUploadedColors }) => {
   });
 
   const onSubmit = async (data) => {
-      console.log("Formular godkendt:", data);
 
     await new Promise((resolve) => setTimeout(resolve, 1000));
 
