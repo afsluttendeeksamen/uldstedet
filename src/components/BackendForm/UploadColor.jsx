@@ -9,7 +9,6 @@ const uploadFormSchema = z.object({
   color: z.string().min(1, "Navn er påkrævet"),
   number: z.string().min(1, "Farvekode er påkrævet"),
   inventory: z.string().min(1, "Lager er påkrævet"),
-  status: z.string().min(1, "Status er påkrævet"),
   publish: z.string().min(1, "Publish er påkrævet"),
   image_full: z.any().refine((files) => files?.length > 0, "Billede er påkrævet"),
   image_color: z.any().refine((files) => files?.length > 0, "Billede er påkrævet"),
@@ -30,6 +29,8 @@ const UploadColor = ({ setColorFormIsOpen, setUploadedColors }) => {
   });
 
   const onSubmit = async (data) => {
+      console.log("Formular godkendt:", data);
+
     await new Promise((resolve) => setTimeout(resolve, 1000));
 
     const newColor = {
@@ -75,11 +76,11 @@ const UploadColor = ({ setColorFormIsOpen, setUploadedColors }) => {
         </div>
         <div>
         <p>Forventet lager</p>
-        <input {...register("expected_inventory")} placeholder="Forventet lager" type="number" name="expected_inventory" className={errors.expected_inventory ? "input-error" : ""} />
+        <input {...register("expected_inventory")} placeholder="Forventet lager" type="number" name="expected_inventory"  />
         </div>
         <div>
         <p>Forventet leveringsdato</p>
-        <input {...register("expected_inventory_date")} placeholder="Forventet leveringsdato" type="date" name="expected_inventory_date" className={errors.expected_inventory_date ? "input-error" : ""} />
+        <input {...register("expected_inventory_date")} placeholder="Forventet leveringsdato" type="date" name="expected_inventory_date" />
         </div>
 
         <div>
