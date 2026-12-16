@@ -4,6 +4,8 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import ImageUpload from "./ImageUpload";
+import { IoCloseOutline } from "react-icons/io5";
+
 
 const uploadFormSchema = z.object({
   color: z.string().min(1, "Navn er påkrævet"),
@@ -50,7 +52,7 @@ const UploadColor = ({ setColorFormIsOpen, setUploadedColors }) => {
   return (
     <section className="fixed inset-0 z-10 flex justify-center items-center bg-black/70">
       <div className="bg-white shadow-md shadow-black/50  p-8 w-[80%] z-10">
-      <button className="block ml-auto text-xl transition-transform duration-200 hover:scale-110" onClick={() => {setColorFormIsOpen(false);reset();}}>X</button>
+      <button type="button" className="cursor-pointer block ml-auto text-xl transition-transform duration-200 hover:scale-110" onClick={() => {setColorFormIsOpen(false);reset();}}> <IoCloseOutline /></button>
       <h1>Upload farve</h1>
       <form onSubmit={handleSubmit(onSubmit)}>
         <div className="form_input">

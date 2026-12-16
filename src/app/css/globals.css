@@ -79,6 +79,7 @@ button {
 }
 
 .form_input input,
+.form_admin input,
 .form_input textarea,
 .form_input select {
   width: 100%;
@@ -89,7 +90,8 @@ button {
   font-family: inherit;
 }
 
-.form_input .input-error {
+.form_input .input-error,
+.form_admin .input-error {
   border: 1px solid #d32f2f;
 }
 
@@ -105,9 +107,16 @@ button {
   border-radius: 4px;
 }
 
-.form_input .error-text {
+.form_input .error-text,
+.form_admin .error-text {
   color: #d32f2f;
   font-size: 0.875rem;
+}
+
+.form_admin {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
 
 .colorGrid {

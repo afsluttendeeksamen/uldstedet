@@ -2,7 +2,7 @@
 import { IoCloseOutline } from "react-icons/io5";
 import { useRouter } from "next/navigation";
 
-const BackendProductCard = ({ id, title, index }) => {
+const BackendProductCard = ({ id, title, index, onDelete }) => {
   const router = useRouter();
   return (
     <section className={`px-2 py-3 flex justify-between ${index % 2 === 0 ? "bg-[#E6E9DA]" : "bg-[var(--color-card-bg)]"}` } >
@@ -11,7 +11,7 @@ const BackendProductCard = ({ id, title, index }) => {
         <button className="cursor-pointer hover:underline" onClick={() => router.push(`BackendForm?id=${id}`)}>
           Rediger
         </button>
-        <button className="cursor-pointer">
+        <button onClick={onDelete} className="cursor-pointer hover:scale-110">
           <IoCloseOutline />
         </button>
       </div>
