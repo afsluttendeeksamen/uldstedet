@@ -93,7 +93,7 @@ button {
 
 .form_input .input-error,
 .form_admin .input-error {
-  border: 1px solid #d32f2f;
+  border: 1px solid #ff8585;
 }
 
 .form_input input:focus,
@@ -110,7 +110,7 @@ button {
 
 .form_input .error-text,
 .form_admin .error-text {
-  color: #d32f2f;
+  color: #ff8585;
   font-size: 0.875rem;
 }
 
