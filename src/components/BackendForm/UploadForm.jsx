@@ -255,7 +255,7 @@ const UploadForm = () => {
           <dialog open className="fixed inset-0 m-auto z-50 bg-white p-10 rounded-lg shadow-xl text-center ">
             <p className="mb-5">Produktet er blevet uploadet!</p>
             <form className="flex gap-4 justify-center" method="dialog">
-              <button className="bg-[var(--color-surface-highlight-secondary)] hover:brightness-90 transition-all px-5 py-1 text-white rounded-[6px] shadow cursor-pointer" onClick={() => reset()}> Upload nyt produkt </button>
+              <button className="bg-[var(--color-surface-highlight-secondary)] hover:brightness-90 transition-all px-5 py-1 text-white rounded-[6px] shadow cursor-pointer" onClick={() => {reset(); setUploadedColors([]);}}> Upload nyt produkt </button>
               <button className="bg-[var(--color-surface-highlight-secondary)] hover:brightness-90 transition-all px-5 py-1 text-white rounded-[6px] shadow cursor-pointer" onClick={() => router.push("/BackendHome")}>Gå tilbage til produktlisten</button>
             </form>
           </dialog>
