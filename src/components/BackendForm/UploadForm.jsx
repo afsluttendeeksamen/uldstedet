@@ -215,7 +215,7 @@ const UploadForm = () => {
         </div>
         <div>
         <p>Beskrivelse</p>
-        <input {...register("description")} placeholder="Beskrivelse" type="textarea" name="description" className={errors.description ? "input-error" : ""} />
+        <textarea {...register("description")} placeholder="Beskrivelse" name="description" rows={5} className={errors.description ? "input-error" : ""} />
         {errors.description && <p className="error-text">{errors.description.message}</p>}
         </div>
         </div>
