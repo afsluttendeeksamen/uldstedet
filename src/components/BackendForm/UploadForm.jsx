@@ -24,7 +24,6 @@ const uploadFormSchema = z.object({
   meter: z.string().min(1, "Løbelængde er påkrævet"),
   washing_instructions: z.string().min(1, "Vask er påkrævet"),
   description: z.string().min(1, "Beskrivelse er påkrævet"),
-  product_image: z.any().refine((files) => files?.length > 0, "Billede er påkrævet"),
 });
 
 const UploadForm = () => {
@@ -95,6 +94,8 @@ const UploadForm = () => {
   };
 
   const uploadImages = async (image, folder) => {
+    console.log("Billede:", image);
+  console.log("Mappe:", folder);
     await fetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL}storage/v1/object/${folder}/${image.name}`, {
       method: "POST",
       headers: {
@@ -109,9 +110,6 @@ const UploadForm = () => {
   // funktionen der køre når bruger har trykket på tilføj eller gem produkt
   const onSubmit = async (data) => {
     await new Promise((resolve) => setTimeout(resolve, 1000));
-
-    // Kalder funktionen, som uploader billederne til supabase storrage
-    await uploadImages(productImage, "yarn_images");
 
     for (const color of uploadedColors) {
       await uploadImages(color.image_full, "yarn_images/yarn_colors/Cashmere_klassik/image_full");
@@ -138,7 +136,6 @@ const UploadForm = () => {
         washing_instructions: data.washing_instructions,
         price: data.price,
         description: data.description,
-        image_url: `https://aevgsntdoygowqbnpyil.supabase.co/storage/v1/object/public/yarn_images/${productImage.name}`,
         key: "cashmereKlassik",
       }),
     });
@@ -223,7 +220,7 @@ const UploadForm = () => {
         </div>
         </div>
         <div className="colorContainer mt-5">
-           <CtaButton cta_button_text="Tilføj farve" onClick={() => setColorFormIsOpen(true)}></CtaButton>
+           <CtaButton type="button" cta_button_text="Tilføj farve" onClick={() => setColorFormIsOpen(true)}></CtaButton>
 
         <div className="colorGrid">
           {colors.map((color, i) => (
@@ -251,16 +248,19 @@ const UploadForm = () => {
         <button disabled={isSubmitting} type="submit" className="bg-[var(--color-surface-highlight-secondary)] hover:brightness-90 transition-all px-5 py-1 text-white rounded-[6px] shadow cursor-pointer">
           {isSubmitting ? "Tilføjer..." : id ? "Gem produkt" : "Tilføj produkt"}
         </button>
-        {isSubmitSuccessful && (
-          <dialog open>
-            <p>Produktet er blevet uploadet!</p>
-            <form method="dialog">
-              <button onClick={() => reset()}> Upload nyt produkt </button>
-              <button onClick={() => router.push("/BackendHome")}>Gå tilbage til produktlisten</button>
+        
+      </form>
+      {isSubmitSuccessful && (
+      <section className="fixed inset-0 z-50 flex justify-center items-center bg-black/70">
+          <dialog open className="fixed inset-0 m-auto z-50 bg-white p-10 rounded-lg shadow-xl text-center ">
+            <p className="mb-5">Produktet er blevet uploadet!</p>
+            <form className="flex gap-4 justify-center" method="dialog">
+              <button className="bg-[var(--color-surface-highlight-secondary)] hover:brightness-90 transition-all px-5 py-1 text-white rounded-[6px] shadow cursor-pointer" onClick={() => {reset(); setUploadedColors([]);}}> Upload nyt produkt </button>
+              <button className="bg-[var(--color-surface-highlight-secondary)] hover:brightness-90 transition-all px-5 py-1 text-white rounded-[6px] shadow cursor-pointer" onClick={() => router.push("/BackendHome")}>Gå tilbage til produktlisten</button>
             </form>
           </dialog>
+        </section>
         )}
-      </form>
       <Link href="/BackendHome" className="font-[family-name:var(--font-inria-serif)] flex gap-4 items-center hover:underline cursor-pointer mt-5"> <HiArrowLongRight />
                       Gå til webshop</Link>
       {colorFormIsOpen && (
