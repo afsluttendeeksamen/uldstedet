@@ -248,16 +248,19 @@ const UploadForm = () => {
         <button disabled={isSubmitting} type="submit" className="bg-[var(--color-surface-highlight-secondary)] hover:brightness-90 transition-all px-5 py-1 text-white rounded-[6px] shadow cursor-pointer">
           {isSubmitting ? "Tilføjer..." : id ? "Gem produkt" : "Tilføj produkt"}
         </button>
-        {isSubmitSuccessful && (
-          <dialog open>
-            <p>Produktet er blevet uploadet!</p>
-            <form method="dialog">
-              <button onClick={() => reset()}> Upload nyt produkt </button>
-              <button onClick={() => router.push("/BackendHome")}>Gå tilbage til produktlisten</button>
+        
+      </form>
+      {isSubmitSuccessful && (
+      <section className="fixed inset-0 z-50 flex justify-center items-center bg-black/70">
+          <dialog open className="fixed inset-0 m-auto z-50 bg-white p-10 rounded-lg shadow-xl text-center ">
+            <p className="mb-5">Produktet er blevet uploadet!</p>
+            <form className="flex gap-4 justify-center" method="dialog">
+              <button className="bg-[var(--color-surface-highlight-secondary)] hover:brightness-90 transition-all px-5 py-1 text-white rounded-[6px] shadow cursor-pointer" onClick={() => reset()}> Upload nyt produkt </button>
+              <button className="bg-[var(--color-surface-highlight-secondary)] hover:brightness-90 transition-all px-5 py-1 text-white rounded-[6px] shadow cursor-pointer" onClick={() => router.push("/BackendHome")}>Gå tilbage til produktlisten</button>
             </form>
           </dialog>
+        </section>
         )}
-      </form>
       <Link href="/BackendHome" className="font-[family-name:var(--font-inria-serif)] flex gap-4 items-center hover:underline cursor-pointer mt-5"> <HiArrowLongRight />
                       Gå til webshop</Link>
       {colorFormIsOpen && (
