@@ -1,6 +1,5 @@
 const CtaButton = ({ cta_button_text, onClick, disabled }) => {
   return (
-    <div>
       <button
         onClick={onClick}
         disabled={disabled}
@@ -8,7 +7,6 @@ const CtaButton = ({ cta_button_text, onClick, disabled }) => {
       >
         {cta_button_text}
       </button>
-    </div>
   );
 };
 
