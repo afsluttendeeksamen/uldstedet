@@ -26,6 +26,27 @@ export default function ProductOverviewContainer() {
     fetchProducts();
   }, []);
 
+  const handleDelete = async (id) => {
+      console.log("handleDelete bliver kaldt med ID:", id);
+
+  const response = await fetch(
+    `https://aevgsntdoygowqbnpyil.supabase.co/rest/v1/yarn?id=eq.${id}`,
+    {
+      method: "DELETE",
+      headers: {
+        apikey: process.env.NEXT_PUBLIC_API_KEY,
+          Prefer: "return=representation",
+
+      },
+    }
+  );
+setProducts((prev) =>
+  prev.filter((product) => product.id !== id)
+);
+
+};
+
+
   return (
     <section className="px-[2rem]">
       <div className="flex justify-between">
@@ -58,7 +79,7 @@ export default function ProductOverviewContainer() {
 </div>
       <div>
         {products.map((product, index) => (
-          <BackendProductCard key={product.id} id={product.id} title={product.name} index={index} />
+          <BackendProductCard key={product.id} id={product.id} title={product.name} index={index}  onDelete={() => handleDelete(product.id)} />
         ))}
       </div>
     </section>
