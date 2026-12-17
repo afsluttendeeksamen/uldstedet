@@ -13,7 +13,7 @@ const InspirationContainer = () => {
 
           <p>Lad dig inspirere af vores opskrifter, og find dit næste projekt blandt vores udvalg af garn og strikkekits.</p>
 
-          <div className="flex items-center gap-2 hover:scale-105">
+          <div className="flex items-center gap-2 hover:underline">
             <HiArrowLongRight />
             <Link href="/" className="font-[family-name:var(--font-inria-serif)]">Udforsk opskrifter</Link >
           </div>

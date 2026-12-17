@@ -6,15 +6,15 @@ import Link from "next/link";
 
 const Footer = () => {
   return (
-    <footer className="p-[2rem] primaryBackground relative">
-      <section className="grid grid-cols-1 min-[900px]:grid-cols-3 maxWidth">
+    <footer className="p-[2rem] primaryBackground relative pb-8">
+      <section className="grid grid-cols-1 min-[900px]:grid-cols-3 maxWidth gap-y-8 min-[900px]:gap-y-0">
         <div className="min-[900]:order-2">
           <Newsletter />
         </div>
         <div>
           <div>
             <h3>Kundeservice</h3>
-            <ul>
+            <ul className="space-y-1">
               <li>
                 <Link href="/" className="hover:underline">
                   Fortrolighed
@@ -47,8 +47,8 @@ const Footer = () => {
               </li>
             </ul>
           </div>
-          <div>
-            <ul>
+          <div className="mt-5">
+            <ul className="space-y-1">
               <li> Uldstedet</li>
               <li> CVR: 12533934</li>
               <li>webshop@uldstedet.dk</li>
@@ -58,7 +58,7 @@ const Footer = () => {
             </ul>
           </div>
         </div>
-        <div>
+        <div className="space-y-2">
           <h3>Åbningstider</h3>
           <p>
             Man - Fre: 10 - 18 <br />

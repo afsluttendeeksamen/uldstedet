@@ -2,6 +2,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import Logo from "./Logo";
+import { IoCloseOutline } from "react-icons/io5";
+
 
 const Menu = () => {
   const [open, setOpen] = useState(false);
@@ -43,7 +45,7 @@ const Menu = () => {
               onClick={() => setOpen(false)}
               className="absolute right-6 text-3xl font-light"
             >
-              x
+               <IoCloseOutline />
             </button>
           </div>
 
