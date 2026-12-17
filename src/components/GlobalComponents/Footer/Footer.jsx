@@ -47,7 +47,7 @@ const Footer = () => {
               </li>
             </ul>
           </div>
-          <div>
+          <div className="mt-5">
             <ul>
               <li> Uldstedet</li>
               <li> CVR: 12533934</li>
