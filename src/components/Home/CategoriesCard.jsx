@@ -13,7 +13,7 @@ const CategoriesCard = ({ category_image, category_image_alt_text, category }) =
 
       <div className="absolute inset-0 bg-black/15"></div>
 
-      <h1 className="absolute inset-0 flex items-center justify-center text-white font-serif text-2xl text-center">
+      <h1 className="absolute inset-0 flex items-center justify-center text-white font-serif text-2xl text-center hover:underline decoration-2">
         {category}
       </h1>
     </div>
