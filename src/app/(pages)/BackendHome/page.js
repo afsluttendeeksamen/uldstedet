@@ -1,8 +1,6 @@
 "use client";
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { supabase } from "@/lib/supabase";
-
 import ProductOverviewContainer from "@/components/BackendHome/ProductOverviewContainer";
 import Header from "@/components/GlobalComponents/Header/Header";
 
@@ -10,21 +8,31 @@ export default function ProductSite() {
   const router = useRouter();
 
   useEffect(() => {
-    const checkSession = async () => {
-      const {
-        data: { session },
-      } = await supabase.auth.getSession();
+    const checkLogIn = async () => {
+      const token = sessionStorage.getItem("logInToken");
 
-      if (!session) {
+      if (!token) {
         router.push("/LogIn");
         return;
       }
 
-      console.log("Logget ind som:", session.user.email);
+      const response = await fetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/auth/v1/user`, {
+        headers: {
+          apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+          Authorization: `Bearer ${token}`,
+        },
+      });
+
+      if (!response.ok) {
+        sessionStorage.removeItem("logInToken");
+        router.push("/LogIn");
+        return;
+      }
     };
 
-    checkSession();
+    checkLogIn();
   }, [router]);
+
   return (
     <>
       <Header middel_text={"MedarbejderPortal"} backend={true} />
