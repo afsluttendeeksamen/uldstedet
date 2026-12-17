@@ -14,7 +14,7 @@ const Footer = () => {
         <div>
           <div>
             <h3>Kundeservice</h3>
-            <ul>
+            <ul className="space-y-1">
               <li>
                 <Link href="/" className="hover:underline">
                   Fortrolighed
@@ -48,7 +48,7 @@ const Footer = () => {
             </ul>
           </div>
           <div className="mt-5">
-            <ul>
+            <ul className="space-y-1">
               <li> Uldstedet</li>
               <li> CVR: 12533934</li>
               <li>webshop@uldstedet.dk</li>
@@ -58,7 +58,7 @@ const Footer = () => {
             </ul>
           </div>
         </div>
-        <div>
+        <div className="space-y-1">
           <h3>Åbningstider</h3>
           <p>
             Man - Fre: 10 - 18 <br />
