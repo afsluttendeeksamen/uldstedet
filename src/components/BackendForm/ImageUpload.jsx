@@ -19,8 +19,7 @@ const ImageUpload = ({ register, stateFunction, error, error_message, stateVaria
                     stateFunction(null);
                   }}
                 >
-                  {" "}
-                  <IoCloseOutline />{" "}
+                  <IoCloseOutline />
                 </button>
               </div>
               {stateVariable.name}

@@ -1,4 +1,4 @@
-"use client"
+"use client";
 import Banner from "./Banner";
 import Basket from "./Basket";
 import Logo from "./Logo";
@@ -9,18 +9,16 @@ import { useRouter } from "next/navigation";
 
 const Header = ({ left_text, middel_text, right_text, backend = false }) => {
   const router = useRouter();
-  
+
   return (
     <div>
       <Banner left_text={left_text} middel_text={middel_text} right_text={right_text} />
 
       <div className="maxWidth mt-6">
-        {/* Logo */}
         <div className="flex justify-center md:hidden">
           <Logo />
         </div>
 
-        {/* Mobil */}
         <div className="flex justify-between items-center md:hidden">
           <Menu />
           <div className="flex items-center">
@@ -29,7 +27,6 @@ const Header = ({ left_text, middel_text, right_text, backend = false }) => {
           </div>
         </div>
 
-        {/* Desktop */}
         <div className="hidden md:grid grid-cols-3 items-center">
           <div></div>
 

@@ -1,5 +1,5 @@
 "use client";
-
+import { TbExclamationMark } from "react-icons/tb";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import CtaButton from "@/components/GlobalComponents/CtaButton";
@@ -7,7 +7,7 @@ import CtaButton from "@/components/GlobalComponents/CtaButton";
 const LogInForm = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [isLoginFailed, setIsLoginFailed] = useState(fa);
+  const [isLoginFailed, setIsLoginFailed] = useState(false);
 
   const router = useRouter();
 
@@ -31,7 +31,7 @@ const LogInForm = () => {
     const data = await response.json();
 
     if (!response.ok) {
-      console.error("Login fejlede:", data);
+      setIsLoginFailed(true);
       return;
     }
 
@@ -45,7 +45,13 @@ const LogInForm = () => {
     <div className="flex flex-col justify-center items-center">
       <h1>Admin Login</h1>
 
-      <form className="form_admin" onSubmit={handleLogin}>
+      <form className="form_admin w-[480px]" onSubmit={handleLogin}>
+        {isLoginFailed && (
+          <div className="text-center bg-[var(--color-card-bg)] p-4 flex gap-4 mt-5">
+            <TbExclamationMark className="text-[#ff8585] bg-[#ff8585]/50 rounded-full w-8 h-8 border border-[#ff8585]" />
+            <p>Login mislykkedes. Forkert e-mail eller adgangskode.</p>
+          </div>
+        )}
         <input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
 
         <input type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} />

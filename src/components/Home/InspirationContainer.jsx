@@ -1,3 +1,4 @@
+"use client";
 import Image from "next/image";
 import { HiArrowLongRight } from "react-icons/hi2";
 import Link from "next/link";
@@ -15,7 +16,9 @@ const InspirationContainer = () => {
 
           <div className="flex items-center gap-2 hover:underline">
             <HiArrowLongRight />
-            <Link href="/" className="font-[family-name:var(--font-inria-serif)]">Udforsk opskrifter</Link >
+            <Link href="/" className="font-[family-name:var(--font-inria-serif)]">
+              Udforsk opskrifter
+            </Link>
           </div>
         </div>
       </div>
