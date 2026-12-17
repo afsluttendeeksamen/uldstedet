@@ -1,6 +1,6 @@
 const Newsletter = () => {
   return (
-    <section className="text-center md:text-left space-y-1 ">
+    <section className="text-center md:text-left mb-5 space-y-1 ">
       <h3>Nyhedsbrev</h3>
       <p>Tilmeld dig vores nyhedsbrev</p>
       <form >

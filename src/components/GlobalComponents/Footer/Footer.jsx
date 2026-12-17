@@ -6,8 +6,8 @@ import Link from "next/link";
 
 const Footer = () => {
   return (
-    <footer className="p-[2rem] primaryBackground relative">
-      <section className="grid grid-cols-1 min-[900px]:grid-cols-3 maxWidth">
+    <footer className="p-[2rem] primaryBackground relative pb-8">
+      <section className="grid grid-cols-1 min-[900px]:grid-cols-3 maxWidth gap-y-8 min-[900px]:gap-y-0">
         <div className="min-[900]:order-2">
           <Newsletter />
         </div>
@@ -58,7 +58,7 @@ const Footer = () => {
             </ul>
           </div>
         </div>
-        <div className="space-y-1">
+        <div className="space-y-2">
           <h3>Åbningstider</h3>
           <p>
             Man - Fre: 10 - 18 <br />
