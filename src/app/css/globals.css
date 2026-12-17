@@ -3,11 +3,16 @@
 /* Desktop */
 
 main,
+header {
+  padding-inline: 20px;
+}
+main,
 .maxWidth {
   width: 100%;
-  max-width: 1280px;
+  max-width: 1300px;
   margin-inline: auto;
 }
+
 /************ Typografi ********/
 
 h1 {
