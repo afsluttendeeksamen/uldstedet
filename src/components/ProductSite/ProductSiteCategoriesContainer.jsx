@@ -11,7 +11,7 @@ const ProductSiteCategoriesContainer = async () => {
   const categories = await response.json();
 
   return (
-    <section className="grid grid-cols-2 md:grid-cols-4 gap-4">
+    <section className="grid grid-cols-2 md:grid-cols-4 gap-4 px-2">
       {categories.map((category) => (
         <ProductSiteCategoriesCard key={category.id} title={category.category} />
       ))}
