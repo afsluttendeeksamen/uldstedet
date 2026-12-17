@@ -19,7 +19,7 @@ const Header = ({ left_text, middel_text, right_text, backend = false }) => {
           <Logo />
         </div>
 
-        <div className="flex justify-between items-center md:hidden">
+        <div className="flex justify-between items-center md:hidden px-2">
           <Menu />
           <div className="flex items-center">
             <Search />
